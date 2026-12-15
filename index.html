@@ -242,7 +242,7 @@ function createCard(game) {
 
  const details = document.createElement("a");
  details.className = "game-details";
- details.href = "games/" + encodeURIComponent(game.slug) + "/";
+ details.href = "game.html?slug=" + encodeURIComponent(game.slug);
  details.textContent = "View Details →";
 
  card.append(logoBox, title, bonusBox, withdrawal, download, details);
