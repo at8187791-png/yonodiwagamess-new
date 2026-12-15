@@ -1,8 +1,12 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Game Details | YonoDiwaGamess</title>
-<meta name="description" content="Read game details, features and download information."><style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Details | YonoDiwaGamess</title>
+<meta name="description" content="Read game details, features and download information.">
+
+<style>
 *{box-sizing:border-box}
 
 body{
@@ -156,22 +160,65 @@ p{font-size:17px;margin:0 0 16px}
   font-size:19px;
 }
 
+/* Article design */
 .article-content{
   white-space:normal;
   overflow-wrap:anywhere;
+  font-size:17px;
 }
 
-.article-content h2,
+.article-content h2{
+  font-size:24px;
+  margin:28px 0 13px;
+  color:#075d43;
+}
+
 .article-content h3{
-  margin-top:22px;
+  font-size:20px;
+  margin:24px 0 10px;
+  color:#164b38;
+}
+
+.article-content p{
+  font-size:17px;
+  line-height:1.85;
+  margin:0 0 19px;
 }
 
 .article-content ul,
 .article-content ol{
   padding-left:25px;
+  margin:10px 0 22px;
   font-size:17px;
 }
 
+.article-content li{
+  margin-bottom:9px;
+}
+
+.article-content img{
+  display:block;
+  max-width:100%;
+  height:auto;
+  margin:20px auto;
+  border-radius:16px;
+}
+
+.article-content a{
+  color:#08734f;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+
+.article-content blockquote{
+  margin:18px 0;
+  padding:15px 18px;
+  border-left:4px solid #07845b;
+  background:#eff8f3;
+  border-radius:8px;
+}
+
+/* Tags */
 .tags{
   display:flex;
   flex-wrap:wrap;
@@ -187,6 +234,7 @@ p{font-size:17px;margin:0 0 16px}
   font-size:14px;
 }
 
+/* FAQ */
 .faq-item{
   border:1px solid #e2eae5;
   border-radius:17px;
@@ -200,38 +248,163 @@ p{font-size:17px;margin:0 0 16px}
   font-size:16px;
   font-weight:bold;
   cursor:pointer;
+  color:#173d30;
 }
 
-.faq-answer{padding:0 15px 15px}
+.faq-answer{
+  padding:0 15px 15px;
+  font-size:16px;
+}
 
-.similar a{
-  display:inline-block;
-  background:#e9f5ef;
-  color:#075d43;
-  padding:9px 14px;
-  margin:5px;
-  border-radius:12px;
+/* Related games */
+.related-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.related-heading small{
+  display:block;
+  color:#07805a;
+  font-weight:bold;
+  letter-spacing:2px;
+  font-size:13px;
+}
+
+.related-heading a{
+  color:#08734f;
+  font-weight:bold;
   text-decoration:none;
 }
 
+.related-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+
+.related-game{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  padding:11px;
+  border:1px solid #e1eae5;
+  border-radius:17px;
+  background:#fff;
+  box-shadow:0 3px 10px #153d2a0c;
+  text-decoration:none;
+  color:#20372e;
+}
+
+.related-game img{
+  width:55px;
+  height:55px;
+  flex-shrink:0;
+  object-fit:contain;
+  border-radius:12px;
+  background:#f1f6f3;
+}
+
+.related-game strong{
+  display:block;
+  font-size:15px;
+  line-height:1.3;
+  overflow-wrap:anywhere;
+}
+
+.related-game span{
+  display:block;
+  color:#08734f;
+  font-size:13px;
+  font-weight:bold;
+  margin-top:4px;
+}
+
+.related-empty{
+  color:#68776f;
+  font-size:15px;
+}
+
+/* Notice */
 .notice{
   background:#fff8df;
   border:1px solid #f0e2ac;
   border-radius:18px;
   padding:17px;
   color:#62552d;
+  margin-bottom:22px;
 }
 
-footer{
-  text-align:center;
-  padding:25px 15px;
-  color:#64736b;
+/* Homepage style footer */
+.site-footer{
+  background:#004c36;
+  color:#b9ded0;
+  padding:35px 20px 25px;
+  margin-top:35px;
+}
+
+.footer-inner{
+  max-width:1100px;
+  margin:auto;
+}
+
+.footer-brand{
+  font-size:27px;
+  font-weight:800;
+  color:#fff;
+  margin-bottom:12px;
+}
+
+.footer-brand span{color:#e5b52c}
+
+.footer-intro{
+  max-width:650px;
+  line-height:1.8;
+  margin-bottom:30px;
+}
+
+.footer-columns{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:25px;
+}
+
+.footer-title{
+  color:#f0c735;
+  font-size:17px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+.footer-links{
+  display:grid;
+  gap:10px;
+}
+
+.footer-links a,
+.footer-categories a{
+  color:#b9ded0;
+  text-decoration:none;
+  font-size:15px;
+}
+
+.footer-categories{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px 22px;
+}
+
+.footer-bottom{
+  border-top:1px solid #ffffff26;
+  margin-top:28px;
+  padding-top:18px;
   font-size:14px;
-}
-
-footer a{
-  color:#08734f;
-  margin:0 7px;
+  text-align:center;
 }
 
 .loading{
@@ -245,25 +418,96 @@ footer a{
   h1{font-size:25px}
   h2{font-size:21px}
   p{font-size:16px}
+  .related-grid{gap:9px}
+  .related-game{padding:8px;gap:8px}
+  .related-game img{width:45px;height:45px}
+  .related-game strong{font-size:13px}
+  .related-game span{font-size:12px}
+  .footer-columns{gap:18px}
+  .footer-links a,.footer-categories a{font-size:14px}
 }
-</style></head><body><header>
+</style>
+</head>
+
+<body>
+
+<header>
   <div class="brand">YD <span>YonoDiwa Games</span></div>
   <button class="menu" id="menuBtn" type="button"
   aria-label="Open menu" aria-expanded="false">☰</button>
-</header><nav class="menu-panel" id="menuPanel">
+</header>
+
+<nav class="menu-panel" id="menuPanel">
   <a href="/">Home</a>
   <a href="/#games">All Games</a>
   <a href="/about.html">About</a>
   <a href="/contact.html">Contact</a>
-</nav><main id="page">
+</nav>
+
+<main id="page">
   <div class="card loading">Loading game article...</div>
-</main><footer>
-  © 2026 YonoDiwaGamess
-  <p>
-    <a href="/">Home</a>
-    <a href="/#games">All Games</a>
-  </p>
-</footer><script>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-brand">YD <span>YonoDiwa Games</span></div>
+
+    <p class="footer-intro">
+      YonoDiwa Games is an independent information directory.
+      Explore game app guides, discover different categories and
+      find useful information about gaming applications in one place.
+    </p>
+
+    <div class="footer-columns">
+
+      <div>
+        <div class="footer-title">EXPLORE</div>
+        <div class="footer-links">
+          <a href="/">All Games</a>
+          <a href="/#categories">All Categories</a>
+          <a href="/#games">Game Lists</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/faq.html">FAQ</a>
+          <a href="/#search">Search</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">INFORMATION</div>
+        <div class="footer-links">
+          <a href="/about.html">About Us</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms and Conditions</a>
+          <a href="/disclaimer.html">Disclaimer</a>
+          <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
+          <a href="/responsible-gaming.html">Responsible Gaming</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:35px">
+      <div class="footer-title">CATEGORIES</div>
+      <div class="footer-categories">
+        <a href="/category.html?cat=200-free-spin">200 Free Spin Cash Game</a>
+        <a href="/category.html?cat=500-free-spin">500 Free Spin Cash Game</a>
+        <a href="/category.html?cat=1000-free-spin">1000 Free Spin Cash Game</a>
+        <a href="/category.html?cat=yono">Yono Game</a>
+        <a href="/category.html?cat=diwa">Diwa Game</a>
+        <a href="/category.html?cat=teen-patti">Teen Patti</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 YonoDiwa Games. All Rights Reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
 const menuBtn=document.getElementById('menuBtn');
 const menuPanel=document.getElementById('menuPanel');
 
@@ -294,20 +538,195 @@ function safeUrl(value){
   }catch(e){return '#'}
 }
 
+/* Remove duplicate FAQ text from the article.
+   The designed FAQ accordion below will remain. */
+function removeDuplicateFaq(text){
+  const lines=String(text || '').split(/\r?\n/);
+  const kept=[];
+
+  for(const line of lines){
+    const t=line.trim();
+
+    if(
+      /^(frequently asked questions|common questions|faqs|faq)\s*[:：]?$/i.test(t) ||
+      /^Q\s*\d+\s*[.:：]/i.test(t) ||
+      /^Question\s*\d+\s*[.:：]/i.test(t)
+    ){
+      break;
+    }
+
+    kept.push(line);
+  }
+
+  return kept.join('\n').trim();
+}
+
+/* Article formatter */
 function formatArticle(text){
-  let value=esc(text || 'Game information will be updated soon.');
+  let source=removeDuplicateFaq(text || 'Game information will be updated soon.');
 
-  value=value.replace(/^### (.*)$/gm,'<h3>$1</h3>');
-  value=value.replace(/^## (.*)$/gm,'<h2>$1</h2>');
-  value=value.replace(/^# (.*)$/gm,'<h2>$1</h2>');
-  value=value.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
-  value=value.replace(/\*(.*?)\*/g,'<em>$1</em>');
-  value=value.replace(/^- (.*)$/gm,'<li>$1</li>');
-  value=value.replace(/(<li>.*<\/li>\n?)+/g,m=>'<ul>'+m+'</ul>');
-  value=value.replace(/\n{2,}/g,'</p><p>');
-  value=value.replace(/\n/g,'<br>');
+  const lines=source.split(/\r?\n/);
+  let output='';
+  let paragraph=[];
+  let listType='';
+  let listItems=[];
 
-  return '<p>'+value+'</p>';
+  function flushParagraph(){
+    if(!paragraph.length)return;
+    const content=paragraph.map(x=>esc(x)).join('<br>');
+    output+='<p>'+content+'</p>';
+    paragraph=[];
+  }
+
+  function flushList(){
+    if(!listItems.length)return;
+    const tag=listType==='ol'?'ol':'ul';
+    output+='<'+tag+'>'+listItems.map(x=>'<li>'+esc(x)+'</li>').join('')+'</'+tag+'>';
+    listItems=[];
+    listType='';
+  }
+
+  function flushAll(){
+    flushParagraph();
+    flushList();
+  }
+
+  for(let i=0;i<lines.length;i++){
+    const raw=lines[i].trim();
+
+    if(!raw){
+      flushAll();
+      continue;
+    }
+
+    /* Markdown headings */
+    if(/^#{1,3}\s+/.test(raw)){
+      flushAll();
+      const level=(raw.match(/^#+/)[0].length);
+      const tag=level===1?'h2':'h3';
+      output+='<'+tag+'>'+esc(raw.replace(/^#{1,3}\s+/,''))+'</'+tag+'>';
+      continue;
+    }
+
+    /* Markdown images */
+    const mdImage=raw.match(/^!\[(.*?)\]\((https?:\/\/[^)]+)\)$/i);
+    if(mdImage){
+      flushAll();
+      output+='<img src="'+esc(safeUrl(mdImage[2]))+'" alt="'+esc(mdImage[1])+'" loading="lazy">';
+      continue;
+    }
+
+    /* Standalone image URLs */
+    if(/^https?:\/\/\S+\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(raw)){
+      flushAll();
+      output+='<img src="'+esc(safeUrl(raw))+'" alt="Game image" loading="lazy">';
+      continue;
+    }
+
+    /* Bullets */
+    if(/^[-*•]\s+/.test(raw)){
+      flushParagraph();
+      if(listType!=='ul'){
+        flushList();
+        listType='ul';
+      }
+      listItems.push(raw.replace(/^[-*•]\s+/,''));
+      continue;
+    }
+
+    /* Numbered list */
+    if(/^\d+[.)]\s+/.test(raw)){
+      flushParagraph();
+      if(listType!=='ol'){
+        flushList();
+        listType='ol';
+      }
+      listItems.push(raw.replace(/^\d+[.)]\s+/,''));
+      continue;
+    }
+
+    flushList();
+
+    /* Bold or short heading-like lines */
+    const isHeading=
+      raw.length<=75 &&
+      !/[.!?।]$/.test(raw) &&
+      !/^(https?:\/\/)/i.test(raw) &&
+      (i===0 || !paragraph.length);
+
+    if(isHeading && raw.length>2){
+      flushParagraph();
+      output+='<h3>'+esc(raw.replace(/^__|__$/g,''))+'</h3>';
+      continue;
+    }
+
+    paragraph.push(raw);
+  }
+
+  flushAll();
+
+  /* Basic bold and italic formatting */
+  output=output
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>');
+
+  return output;
+}
+
+/* Related games: select up to 10 random published games */
+function shuffleArray(array){
+  const result=[...array];
+
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+
+  return result;
+}
+
+async function loadRelatedGames(currentSlug){
+  const box=document.getElementById('relatedGames');
+
+  try{
+    const response=await fetch('/api/games');
+
+    if(!response.ok)throw new Error('Could not load games');
+
+    const data=await response.json();
+    const games=Array.isArray(data)?data:(data.games || []);
+
+    const others=games.filter(g=>
+      g && g.name && g.slug &&
+      g.slug!==currentSlug &&
+      (g.status===undefined || String(g.status).toLowerCase()==='published')
+    );
+
+    const selected=shuffleArray(others).slice(0,10);
+
+    if(!selected.length){
+      box.innerHTML='<p class="related-empty">More games will appear here as they are published.</p>';
+      return;
+    }
+
+    box.innerHTML=selected.map(game=>{
+      const logo=safeUrl(game.logo_url || game.image);
+      const bonus=game.signup_bonus || 'Check in app';
+
+      return `
+        <a class="related-game" href="/game.html?slug=${encodeURIComponent(game.slug)}">
+          ${logo!=='#'?`<img src="${esc(logo)}" alt="${esc(game.name)}" loading="lazy">`:''}
+          <div>
+            <strong>${esc(game.name)}</strong>
+            <span>Bonus: ${esc(bonus)}</span>
+          </div>
+        </a>
+      `;
+    }).join('');
+
+  }catch(error){
+    box.innerHTML='<p class="related-empty">Related games will appear here soon.</p>';
+  }
 }
 
 async function loadArticle(){
@@ -322,12 +741,12 @@ async function loadArticle(){
   try{
     const response=await fetch('/api/games?slug='+encodeURIComponent(slug));
 
-    if(!response.ok) throw new Error('Game not found');
+    if(!response.ok)throw new Error('Game not found');
 
     const data=await response.json();
     const game=data.game || data.games?.[0] || data;
 
-    if(!game || !game.name) throw new Error('Game not found');
+    if(!game || !game.name)throw new Error('Game not found');
 
     const name=esc(game.name);
     const logo=safeUrl(game.logo_url || game.image);
@@ -336,16 +755,17 @@ async function loadArticle(){
     const article=game.full_description || '';
 
     const tags=[
-      name,
-      name+' APK',
-      name+' Download',
-      name+' App',
-      name+' Login',
-      name+' Signup Bonus',
-      name+' Withdrawal'
+      game.name,
+      game.name+' APK',
+      game.name+' Download',
+      game.name+' App',
+      game.name+' Login',
+      game.name+' Signup Bonus',
+      game.name+' Withdrawal'
     ];
 
     page.innerHTML=`
+      <!-- Main game card: design intentionally unchanged -->
       <section class="card game-top">
         ${logo!=='#'?`<img class="game-logo" src="${esc(logo)}" alt="${name} Logo">`:''}
 
@@ -368,7 +788,7 @@ async function loadArticle(){
 
       <section class="card">
         <h2>Description</h2>
-        <p>${esc(description || 'Read the complete information about '+name+'.')}</p>
+        <p>${esc(description || 'Read the complete information about '+game.name+'.')}</p>
       </section>
 
       <section class="card">
@@ -387,7 +807,7 @@ async function loadArticle(){
       </section>
 
       <section class="card">
-        <h2>Common Questions about ${name}</h2>
+        <h2>Frequently Asked Questions</h2>
 
         <details class="faq-item">
           <summary>What is ${name}?</summary>
@@ -396,7 +816,7 @@ async function loadArticle(){
 
         <details class="faq-item">
           <summary>Is a signup bonus available?</summary>
-          <div class="faq-answer">Check the current offer and its conditions inside the official app. Offers may change.</div>
+          <div class="faq-answer">Check the current offer and its conditions inside the app. Offers may change.</div>
         </details>
 
         <details class="faq-item">
@@ -417,9 +837,17 @@ async function loadArticle(){
         </div>
       </section>
 
-      <section class="card similar">
-        <h2>Explore More Games</h2>
-        <a href="/">View All Games →</a>
+      <section class="card">
+        <div class="related-heading">
+          <div>
+            <small>SIMILAR APPS</small>
+            <h2 style="margin:3px 0 0">Related Games</h2>
+          </div>
+          <a href="/#games">View all games →</a>
+        </div>
+        <div class="related-grid" id="relatedGames">
+          <p class="related-empty">Loading related games...</p>
+        </div>
       </section>
 
       <section class="notice">
@@ -428,7 +856,9 @@ async function loadArticle(){
       </section>
     `;
 
-    document.title=name+' – Details | YonoDiwaGamess';
+    document.title=game.name+' – Details | YonoDiwaGamess';
+
+    loadRelatedGames(game.slug);
 
   }catch(error){
     page.innerHTML='<section class="card"><h2>Article not available</h2><p>This game article could not be loaded. Please check whether the game is published in the Admin Panel.</p><a href="/">Go to Home</a></section>';
@@ -436,5 +866,7 @@ async function loadArticle(){
 }
 
 loadArticle();
-</script></body>
+</script>
+
+</body>
 </html>
