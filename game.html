@@ -1,14 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Game Details | YonoDiwaGamess</title>
-<meta name="description" content="Read game details, features and download information.">
-
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Game Details | YonoDiwaGamess</title>
+<meta name="description" content="Read game details, features and download information."><style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,sans-serif;
@@ -16,10 +12,11 @@ body{
   color:#24332d;
   line-height:1.7;
 }
+
 header{
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:100;
   background:#fff;
   padding:15px 20px;
   display:flex;
@@ -27,24 +24,56 @@ header{
   justify-content:space-between;
   box-shadow:0 2px 12px #00000012;
 }
+
 .brand{
   color:#075d43;
   font-size:23px;
   font-weight:800;
 }
+
 .brand span{color:#d69b18}
+
 .menu{
   background:#e9f5ef;
   color:#075d43;
   padding:10px 15px;
   border-radius:14px;
   font-size:23px;
+  border:0;
+  cursor:pointer;
 }
+
+.menu-panel{
+  display:none;
+  position:fixed;
+  top:85px;
+  right:15px;
+  z-index:200;
+  background:#fff;
+  padding:18px;
+  border-radius:16px;
+  box-shadow:0 5px 20px #0002;
+  min-width:190px;
+}
+
+.menu-panel.open{
+  display:grid;
+  gap:14px;
+}
+
+.menu-panel a{
+  color:#075d43;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:16px;
+}
+
 main{
   max-width:850px;
   margin:25px auto;
   padding:0 15px;
 }
+
 .card{
   background:#fff;
   padding:25px;
@@ -53,7 +82,9 @@ main{
   border:1px solid #e8eeeb;
   box-shadow:0 5px 15px #153d2a0c;
 }
+
 .game-top{text-align:center}
+
 .game-logo{
   width:135px;
   height:135px;
@@ -61,19 +92,23 @@ main{
   border-radius:22px;
   margin:5px auto 12px;
 }
+
 h1{
   font-size:28px;
   line-height:1.3;
   margin:8px 0 15px;
   color:#07543e;
 }
+
 h2{
   font-size:23px;
   line-height:1.35;
   margin:0 0 15px;
   color:#123d30;
 }
+
 p{font-size:17px;margin:0 0 16px}
+
 .download{
   display:block;
   text-align:center;
@@ -86,6 +121,7 @@ p{font-size:17px;margin:0 0 16px}
   font-size:18px;
   margin:18px 0 5px;
 }
+
 .info-row{
   display:flex;
   gap:10px;
@@ -93,6 +129,7 @@ p{font-size:17px;margin:0 0 16px}
   justify-content:center;
   margin:18px 0;
 }
+
 .info{
   flex:1;
   min-width:125px;
@@ -101,38 +138,46 @@ p{font-size:17px;margin:0 0 16px}
   font-size:14px;
   font-weight:600;
 }
+
 .bonus{
   color:#087044;
   background:#e5f7ed;
   border:1px solid #bce8ce;
 }
+
 .withdraw{
   color:#1556a0;
   background:#eaf3ff;
   border:1px solid #c8dcfa;
 }
+
 .info strong{
   display:block;
   font-size:19px;
 }
+
 .article-content{
   white-space:normal;
   overflow-wrap:anywhere;
 }
+
 .article-content h2,
 .article-content h3{
   margin-top:22px;
 }
+
 .article-content ul,
 .article-content ol{
   padding-left:25px;
   font-size:17px;
 }
+
 .tags{
   display:flex;
   flex-wrap:wrap;
   gap:9px;
 }
+
 .tag{
   background:#f0f5f2;
   border:1px solid #dce6e0;
@@ -141,6 +186,7 @@ p{font-size:17px;margin:0 0 16px}
   border-radius:12px;
   font-size:14px;
 }
+
 .faq-item{
   border:1px solid #e2eae5;
   border-radius:17px;
@@ -148,13 +194,16 @@ p{font-size:17px;margin:0 0 16px}
   overflow:hidden;
   background:#f7faf8;
 }
+
 .faq-item summary{
   padding:15px;
   font-size:16px;
   font-weight:bold;
   cursor:pointer;
 }
+
 .faq-answer{padding:0 15px 15px}
+
 .similar a{
   display:inline-block;
   background:#e9f5ef;
@@ -164,6 +213,7 @@ p{font-size:17px;margin:0 0 16px}
   border-radius:12px;
   text-decoration:none;
 }
+
 .notice{
   background:#fff8df;
   border:1px solid #f0e2ac;
@@ -171,14 +221,24 @@ p{font-size:17px;margin:0 0 16px}
   padding:17px;
   color:#62552d;
 }
+
 footer{
   text-align:center;
   padding:25px 15px;
   color:#64736b;
   font-size:14px;
 }
-footer a{color:#08734f;margin:0 7px}
-.loading{text-align:center;padding:50px 10px}
+
+footer a{
+  color:#08734f;
+  margin:0 7px;
+}
+
+.loading{
+  text-align:center;
+  padding:50px 10px;
+}
+
 @media(max-width:480px){
   main{margin:15px auto}
   .card{padding:20px;border-radius:25px}
@@ -186,29 +246,40 @@ footer a{color:#08734f;margin:0 7px}
   h2{font-size:21px}
   p{font-size:16px}
 }
-</style>
-</head>
-
-<body>
-
-<header>
+</style></head><body><header>
   <div class="brand">YD <span>YonoDiwa Games</span></div>
-  <div class="menu">☰</div>
-</header>
-
-<main id="page">
+  <button class="menu" id="menuBtn" type="button"
+  aria-label="Open menu" aria-expanded="false">☰</button>
+</header><nav class="menu-panel" id="menuPanel">
+  <a href="/">Home</a>
+  <a href="/#games">All Games</a>
+  <a href="/about.html">About</a>
+  <a href="/contact.html">Contact</a>
+</nav><main id="page">
   <div class="card loading">Loading game article...</div>
-</main>
-
-<footer>
+</main><footer>
   © 2026 YonoDiwaGamess
   <p>
     <a href="/">Home</a>
-    <a href="/">All Games</a>
+    <a href="/#games">All Games</a>
   </p>
-</footer>
+</footer><script>
+const menuBtn=document.getElementById('menuBtn');
+const menuPanel=document.getElementById('menuPanel');
 
-<script>
+menuBtn.addEventListener('click',function(){
+  const isOpen=menuPanel.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded',String(isOpen));
+});
+
+document.addEventListener('click',function(event){
+  if(!menuBtn.contains(event.target) &&
+     !menuPanel.contains(event.target)){
+    menuPanel.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+  }
+});
+
 function esc(value){
   return String(value ?? '').replace(/[&<>"']/g,c=>({
     '&':'&amp;','<':'&lt;','>':'&gt;',
@@ -225,6 +296,7 @@ function safeUrl(value){
 
 function formatArticle(text){
   let value=esc(text || 'Game information will be updated soon.');
+
   value=value.replace(/^### (.*)$/gm,'<h3>$1</h3>');
   value=value.replace(/^## (.*)$/gm,'<h2>$1</h2>');
   value=value.replace(/^# (.*)$/gm,'<h2>$1</h2>');
@@ -234,6 +306,7 @@ function formatArticle(text){
   value=value.replace(/(<li>.*<\/li>\n?)+/g,m=>'<ul>'+m+'</ul>');
   value=value.replace(/\n{2,}/g,'</p><p>');
   value=value.replace(/\n/g,'<br>');
+
   return '<p>'+value+'</p>';
 }
 
@@ -248,6 +321,7 @@ async function loadArticle(){
 
   try{
     const response=await fetch('/api/games?slug='+encodeURIComponent(slug));
+
     if(!response.ok) throw new Error('Game not found');
 
     const data=await response.json();
@@ -274,6 +348,7 @@ async function loadArticle(){
     page.innerHTML=`
       <section class="card game-top">
         ${logo!=='#'?`<img class="game-logo" src="${esc(logo)}" alt="${name} Logo">`:''}
+
         <h1>${name} – Game Details</h1>
 
         <div class="info-row">
@@ -281,6 +356,7 @@ async function loadArticle(){
             Signup Bonus
             <strong>${esc(game.signup_bonus || 'Check in app')}</strong>
           </div>
+
           <div class="info withdraw">
             Min. Withdrawal
             <strong>${esc(game.min_withdrawal || 'Check in app')}</strong>
@@ -360,7 +436,5 @@ async function loadArticle(){
 }
 
 loadArticle();
-</script>
-
-</body>
+</script></body>
 </html>
