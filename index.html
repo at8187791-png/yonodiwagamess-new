@@ -19,6 +19,35 @@
 .latest-title small{color:#126d68;font-weight:850;letter-spacing:2px}
 .latest-title h2{font-size:2rem;margin:5px 0}
 
+/* WEBSITE LOGO */
+
+header .brand{
+ display:flex;
+ align-items:center;
+ text-decoration:none;
+}
+
+.header-logo{
+ width:230px;
+ max-width:100%;
+ height:65px;
+ object-fit:contain;
+ display:block;
+}
+
+.footer-brand{
+ margin-bottom:15px;
+}
+
+.footer-logo{
+ width:260px;
+ max-width:100%;
+ height:75px;
+ object-fit:contain;
+ display:block;
+ border-radius:10px;
+}
+
 .game-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
@@ -61,8 +90,6 @@
  font-size:1.2rem;
  margin:0 0 14px
 }
-
-/* BONUS AND WITHDRAWAL DESIGN */
 
 .game-info-row{
  display:grid;
@@ -157,39 +184,38 @@
 
 .footer-main a{color:#c4ddd5}
 .footer-main a:hover{color:#ffd34f}
-.footer-brand{
- font-size:24px;
- font-weight:900;
- color:white;
- margin-bottom:15px
-}
-.footer-brand span{color:#ffd34f}
+
 .footer-about{
  max-width:650px;
  line-height:1.7;
  margin-bottom:28px
 }
+
 .footer-columns{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:28px 35px
 }
+
 .footer-column h3{
  font-size:15px;
  letter-spacing:2px;
  color:#ffd34f;
  margin:0 0 15px
 }
+
 .footer-column a{
  display:block;
  margin:0 0 12px;
  font-size:15px
 }
+
 .footer-categories{
  display:flex;
  flex-wrap:wrap;
  gap:12px 20px
 }
+
 .footer-disclaimer{
  border-top:1px solid #ffffff20;
  margin-top:30px;
@@ -198,6 +224,7 @@
  font-size:13px;
  color:#b9d3ca
 }
+
 .footer-bottom{
  text-align:center;
  border-top:1px solid #ffffff20;
@@ -210,14 +237,27 @@
 @media(max-width:600px){
  .home-section{padding-top:30px}
  .home-heading h1{font-size:1.9rem}
+
+ .header-logo{
+  width:190px;
+  height:58px;
+ }
+
+ .footer-logo{
+  width:230px;
+  height:68px;
+ }
+
  .game-grid{
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px
  }
+
  .game-card{
   padding:10px;
   border-radius:19px
  }
+
  .game-logo{height:105px}
  .game-card h3{font-size:15px}
  .game-info-row{gap:6px}
@@ -235,7 +275,13 @@
 
 <header>
  <div class="wrap nav">
-  <a class="brand" href="index.html"><b>YD</b>YonoDiwa <em>Games</em></a>
+  <a class="brand" href="index.html">
+   <img
+    class="header-logo"
+    src="a_clean_vector_style_app_game_logo_on_a_dark_green.png"
+    alt="YonoDiwa Games">
+  </a>
+
   <nav class="links">
    <a href="index.html">Home</a>
    <a href="#games">Games</a>
@@ -272,7 +318,12 @@
 <footer class="footer-main">
  <div class="wrap">
 
-  <div class="footer-brand">YonoDiwa <span>Games</span></div>
+  <div class="footer-brand">
+   <img
+    class="footer-logo"
+    src="a_clean_vector_style_app_game_logo_on_a_dark_green.png"
+    alt="YonoDiwa Games">
+  </div>
 
   <p class="footer-about">
    YonoDiwa Games is an independent information directory.
@@ -373,7 +424,6 @@ function createCard(game) {
  const title = document.createElement("h3");
  title.textContent = safeText(game.name);
 
- // Signup Bonus
  const bonusBox = document.createElement("div");
  bonusBox.className = "info-box bonus-box";
 
@@ -387,7 +437,6 @@ function createCard(game) {
 
  bonusBox.append(bonusLabel, bonusValue);
 
- // Minimum Withdrawal
  const withdrawalBox = document.createElement("div");
  withdrawalBox.className = "info-box withdrawal-box";
 
@@ -405,7 +454,6 @@ function createCard(game) {
  infoRow.className = "game-info-row";
  infoRow.append(bonusBox, withdrawalBox);
 
- // Download button
  const download = document.createElement("a");
  download.className = "download-btn";
  download.textContent = "⬇ Download Now";
@@ -420,7 +468,6 @@ function createCard(game) {
   download.setAttribute("aria-disabled", "true");
  }
 
- // View Details
  const details = document.createElement("a");
  details.className = "game-details";
  details.href = "game.html?slug=" + encodeURIComponent(game.slug);
