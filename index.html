@@ -18,49 +18,215 @@
 .latest-title{margin:10px 0 20px}
 .latest-title small{color:#126d68;font-weight:850;letter-spacing:2px}
 .latest-title h2{font-size:2rem;margin:5px 0}
-.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.game-card{background:#fff;border:1px solid #e5ebed;border-radius:23px;padding:16px;box-shadow:0 7px 24px #18323c0c;min-width:0}
-.game-logo{height:145px;background:#eaf3ef;border-radius:17px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;overflow:hidden}
-.game-logo img{width:100%;height:100%;object-fit:contain}
-.logo-placeholder{color:#176e69;font-size:14px;font-weight:700}
-.game-card h3{font-size:1.2rem;margin:0 0 12px}
-.bonus-box{background:#fff8e4;border:1px solid #f1dfa7;border-radius:15px;padding:12px;margin-bottom:12px;min-height:66px}
-.bonus-label{display:block;color:#735e2d;font-size:14px}
-.bonus-value{font-size:19px;font-weight:850;color:#624600;min-height:24px}
-.withdrawal{font-size:14px;color:#65757d;margin:12px 2px 18px;min-height:22px}
-.withdrawal strong{color:#172b35}
-.download-btn{display:flex;align-items:center;justify-content:center;gap:9px;background:#dc2626;color:white!important;padding:13px 10px;border-radius:30px;font-size:16px;font-weight:850;text-align:center}
-.download-btn.disabled{opacity:.5;pointer-events:none}
-.game-details{display:block;text-align:center;color:#126d68;font-weight:750;margin-top:13px}
-.no-games{display:none;background:white;padding:20px;border-radius:15px;color:#65757d}
-.loading{background:white;padding:20px;border-radius:15px;color:#65757d}
-.footer-main{background:#004b36;color:#d2e5df;margin-top:45px;padding:38px 0 20px}
+
+.game-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px
+}
+
+.game-card{
+ background:#fff;
+ border:1px solid #e5ebed;
+ border-radius:23px;
+ padding:16px;
+ box-shadow:0 7px 24px #18323c0c;
+ min-width:0
+}
+
+.game-logo{
+ height:145px;
+ background:#eaf3ef;
+ border-radius:17px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-bottom:16px;
+ overflow:hidden
+}
+
+.game-logo img{
+ width:100%;
+ height:100%;
+ object-fit:contain
+}
+
+.logo-placeholder{
+ color:#176e69;
+ font-size:14px;
+ font-weight:700
+}
+
+.game-card h3{
+ font-size:1.2rem;
+ margin:0 0 14px
+}
+
+/* BONUS AND WITHDRAWAL DESIGN */
+
+.game-info-row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+ margin-bottom:14px
+}
+
+.info-box{
+ min-width:0;
+ text-align:center;
+ padding:12px 5px;
+ border-radius:15px;
+ border:1px solid;
+}
+
+.bonus-box{
+ background:#e5f7ed;
+ border-color:#bce8ce;
+ color:#087044
+}
+
+.withdrawal-box{
+ background:#eaf3ff;
+ border-color:#c8dcfa;
+ color:#1556a0
+}
+
+.info-label{
+ display:block;
+ font-size:12px;
+ font-weight:700;
+ margin-bottom:6px
+}
+
+.info-value{
+ display:block;
+ font-size:19px;
+ font-weight:900;
+ overflow-wrap:anywhere
+}
+
+.download-btn{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ background:#dc2626;
+ color:white!important;
+ padding:13px 10px;
+ border-radius:30px;
+ font-size:16px;
+ font-weight:850;
+ text-align:center;
+ text-decoration:none
+}
+
+.download-btn.disabled{
+ opacity:.5;
+ pointer-events:none
+}
+
+.game-details{
+ display:block;
+ text-align:center;
+ color:#126d68;
+ font-weight:750;
+ margin-top:13px
+}
+
+.no-games{
+ display:none;
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ color:#65757d
+}
+
+.loading{
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ color:#65757d
+}
+
+.footer-main{
+ background:#004b36;
+ color:#d2e5df;
+ margin-top:45px;
+ padding:38px 0 20px
+}
+
 .footer-main a{color:#c4ddd5}
 .footer-main a:hover{color:#ffd34f}
-.footer-brand{font-size:24px;font-weight:900;color:white;margin-bottom:15px}
+.footer-brand{
+ font-size:24px;
+ font-weight:900;
+ color:white;
+ margin-bottom:15px
+}
 .footer-brand span{color:#ffd34f}
-.footer-about{max-width:650px;line-height:1.7;margin-bottom:28px}
-.footer-columns{display:grid;grid-template-columns:1fr 1fr;gap:28px 35px}
-.footer-column h3{font-size:15px;letter-spacing:2px;color:#ffd34f;margin:0 0 15px}
-.footer-column a{display:block;margin:0 0 12px;font-size:15px}
-.footer-categories{display:flex;flex-wrap:wrap;gap:12px 20px}
-.footer-disclaimer{border-top:1px solid #ffffff20;margin-top:30px;padding-top:22px;line-height:1.8;font-size:13px;color:#b9d3ca}
-.footer-bottom{text-align:center;border-top:1px solid #ffffff20;margin-top:20px;padding-top:18px;font-size:13px;color:#b9d3ca}
+.footer-about{
+ max-width:650px;
+ line-height:1.7;
+ margin-bottom:28px
+}
+.footer-columns{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:28px 35px
+}
+.footer-column h3{
+ font-size:15px;
+ letter-spacing:2px;
+ color:#ffd34f;
+ margin:0 0 15px
+}
+.footer-column a{
+ display:block;
+ margin:0 0 12px;
+ font-size:15px
+}
+.footer-categories{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px 20px
+}
+.footer-disclaimer{
+ border-top:1px solid #ffffff20;
+ margin-top:30px;
+ padding-top:22px;
+ line-height:1.8;
+ font-size:13px;
+ color:#b9d3ca
+}
+.footer-bottom{
+ text-align:center;
+ border-top:1px solid #ffffff20;
+ margin-top:20px;
+ padding-top:18px;
+ font-size:13px;
+ color:#b9d3ca
+}
 
 @media(max-width:600px){
-.home-section{padding-top:30px}
-.home-heading h1{font-size:1.9rem}
-.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.game-card{padding:10px;border-radius:19px}
-.game-logo{height:105px}
-.game-card h3{font-size:15px}
-.bonus-box{padding:9px;min-height:62px}
-.bonus-label{font-size:12px}
-.bonus-value{font-size:17px}
-.withdrawal{font-size:12px}
-.download-btn{font-size:13px;padding:12px 5px}
-.footer-columns{gap:22px 18px}
-.footer-column a{font-size:14px}
+ .home-section{padding-top:30px}
+ .home-heading h1{font-size:1.9rem}
+ .game-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px
+ }
+ .game-card{
+  padding:10px;
+  border-radius:19px
+ }
+ .game-logo{height:105px}
+ .game-card h3{font-size:15px}
+ .game-info-row{gap:6px}
+ .info-box{padding:10px 3px}
+ .info-label{font-size:11px}
+ .info-value{font-size:16px}
+ .download-btn{font-size:13px;padding:12px 5px}
+ .footer-columns{gap:22px 18px}
+ .footer-column a{font-size:14px}
 }
 </style>
 </head>
@@ -140,9 +306,11 @@
    <div class="footer-column" style="grid-column:1/-1" id="categories">
     <h3>CATEGORIES</h3>
     <div class="footer-categories">
+     <a href="category.html?cat=200-free-spin">200 Free Spin Cash Game</a>
+     <a href="category.html?cat=500-free-spin">500 Free Spin Cash Game</a>
+     <a href="category.html?cat=1000-free-spin">1000 Free Spin Cash Game</a>
      <a href="category.html?cat=yono">Yono Game</a>
      <a href="category.html?cat=diwa">Diwa Game</a>
-     <a href="category.html?cat=rummy">Rummy Games</a>
      <a href="category.html?cat=teen-patti">Teen Patti</a>
     </div>
    </div>
@@ -205,27 +373,39 @@ function createCard(game) {
  const title = document.createElement("h3");
  title.textContent = safeText(game.name);
 
+ // Signup Bonus
  const bonusBox = document.createElement("div");
- bonusBox.className = "bonus-box";
+ bonusBox.className = "info-box bonus-box";
 
  const bonusLabel = document.createElement("span");
- bonusLabel.className = "bonus-label";
- bonusLabel.textContent = "Signup Bonus";
+ bonusLabel.className = "info-label";
+ bonusLabel.textContent = "SIGNUP BONUS";
 
- const bonusValue = document.createElement("div");
- bonusValue.className = "bonus-value";
- bonusValue.textContent = safeText(game.signup_bonus);
+ const bonusValue = document.createElement("strong");
+ bonusValue.className = "info-value";
+ bonusValue.textContent = safeText(game.signup_bonus || "Check in app");
 
  bonusBox.append(bonusLabel, bonusValue);
 
- const withdrawal = document.createElement("div");
- withdrawal.className = "withdrawal";
- withdrawal.append("Min. withdrawal ");
+ // Minimum Withdrawal
+ const withdrawalBox = document.createElement("div");
+ withdrawalBox.className = "info-box withdrawal-box";
+
+ const withdrawalLabel = document.createElement("span");
+ withdrawalLabel.className = "info-label";
+ withdrawalLabel.textContent = "MIN. WITHDRAWAL";
 
  const withdrawalValue = document.createElement("strong");
- withdrawalValue.textContent = safeText(game.min_withdrawal);
- withdrawal.appendChild(withdrawalValue);
+ withdrawalValue.className = "info-value";
+ withdrawalValue.textContent = safeText(game.min_withdrawal || "Check in app");
 
+ withdrawalBox.append(withdrawalLabel, withdrawalValue);
+
+ const infoRow = document.createElement("div");
+ infoRow.className = "game-info-row";
+ infoRow.append(bonusBox, withdrawalBox);
+
+ // Download button
  const download = document.createElement("a");
  download.className = "download-btn";
  download.textContent = "⬇ Download Now";
@@ -240,12 +420,13 @@ function createCard(game) {
   download.setAttribute("aria-disabled", "true");
  }
 
+ // View Details
  const details = document.createElement("a");
  details.className = "game-details";
  details.href = "game.html?slug=" + encodeURIComponent(game.slug);
  details.textContent = "View Details →";
 
- card.append(logoBox, title, bonusBox, withdrawal, download, details);
+ card.append(logoBox, title, infoRow, download, details);
 
  card.dataset.search = [
   game.name,
