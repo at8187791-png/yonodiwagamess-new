@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Game Details | YonoDiwaGamess</title>
+<meta name="description" content="Read game details, features and download information.">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f8f6;
+  color:#24332d;
+  line-height:1.7;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#fff;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 2px 12px #00000012;
+}
+.brand{
+  color:#075d43;
+  font-size:23px;
+  font-weight:800;
+}
+.brand span{color:#d69b18}
+.menu{
+  background:#e9f5ef;
+  color:#075d43;
+  padding:10px 15px;
+  border-radius:14px;
+  font-size:23px;
+}
+main{
+  max-width:850px;
+  margin:25px auto;
+  padding:0 15px;
+}
+.card{
+  background:#fff;
+  padding:25px;
+  margin-bottom:22px;
+  border-radius:28px;
+  border:1px solid #e8eeeb;
+  box-shadow:0 5px 15px #153d2a0c;
+}
+.game-top{text-align:center}
+.game-logo{
+  width:135px;
+  height:135px;
+  object-fit:contain;
+  border-radius:22px;
+  margin:5px auto 12px;
+}
+h1{
+  font-size:28px;
+  line-height:1.3;
+  margin:8px 0 15px;
+  color:#07543e;
+}
+h2{
+  font-size:23px;
+  line-height:1.35;
+  margin:0 0 15px;
+  color:#123d30;
+}
+p{font-size:17px;margin:0 0 16px}
+.download{
+  display:block;
+  text-align:center;
+  background:#e51c35;
+  color:white;
+  text-decoration:none;
+  padding:14px;
+  border-radius:40px;
+  font-weight:bold;
+  font-size:18px;
+  margin:18px 0 5px;
+}
+.info-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:18px 0;
+}
+.info{
+  flex:1;
+  min-width:125px;
+  padding:10px 12px;
+  border-radius:13px;
+  font-size:14px;
+  font-weight:600;
+}
+.bonus{
+  color:#087044;
+  background:#e5f7ed;
+  border:1px solid #bce8ce;
+}
+.withdraw{
+  color:#1556a0;
+  background:#eaf3ff;
+  border:1px solid #c8dcfa;
+}
+.info strong{
+  display:block;
+  font-size:19px;
+}
+.article-content{
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.article-content h2,
+.article-content h3{
+  margin-top:22px;
+}
+.article-content ul,
+.article-content ol{
+  padding-left:25px;
+  font-size:17px;
+}
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+.tag{
+  background:#f0f5f2;
+  border:1px solid #dce6e0;
+  color:#52635a;
+  padding:7px 13px;
+  border-radius:12px;
+  font-size:14px;
+}
+.faq-item{
+  border:1px solid #e2eae5;
+  border-radius:17px;
+  margin:12px 0;
+  overflow:hidden;
+  background:#f7faf8;
+}
+.faq-item summary{
+  padding:15px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.faq-answer{padding:0 15px 15px}
+.similar a{
+  display:inline-block;
+  background:#e9f5ef;
+  color:#075d43;
+  padding:9px 14px;
+  margin:5px;
+  border-radius:12px;
+  text-decoration:none;
+}
+.notice{
+  background:#fff8df;
+  border:1px solid #f0e2ac;
+  border-radius:18px;
+  padding:17px;
+  color:#62552d;
+}
+footer{
+  text-align:center;
+  padding:25px 15px;
+  color:#64736b;
+  font-size:14px;
+}
+footer a{color:#08734f;margin:0 7px}
+.loading{text-align:center;padding:50px 10px}
+@media(max-width:480px){
+  main{margin:15px auto}
+  .card{padding:20px;border-radius:25px}
+  h1{font-size:25px}
+  h2{font-size:21px}
+  p{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">YD <span>YonoDiwa Games</span></div>
+  <div class="menu">☰</div>
+</header>
+
+<main id="page">
+  <div class="card loading">Loading game article...</div>
+</main>
+
+<footer>
+  © 2026 YonoDiwaGamess
+  <p>
+    <a href="/">Home</a>
+    <a href="/">All Games</a>
+  </p>
+</footer>
+
+<script>
+function esc(value){
+  return String(value ?? '').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function safeUrl(value){
+  try{
+    const u=new URL(value,location.origin);
+    return ['http:','https:'].includes(u.protocol)?u.href:'#';
+  }catch(e){return '#'}
+}
+
+function formatArticle(text){
+  let value=esc(text || 'Game information will be updated soon.');
+  value=value.replace(/^### (.*)$/gm,'<h3>$1</h3>');
+  value=value.replace(/^## (.*)$/gm,'<h2>$1</h2>');
+  value=value.replace(/^# (.*)$/gm,'<h2>$1</h2>');
+  value=value.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+  value=value.replace(/\*(.*?)\*/g,'<em>$1</em>');
+  value=value.replace(/^- (.*)$/gm,'<li>$1</li>');
+  value=value.replace(/(<li>.*<\/li>\n?)+/g,m=>'<ul>'+m+'</ul>');
+  value=value.replace(/\n{2,}/g,'</p><p>');
+  value=value.replace(/\n/g,'<br>');
+  return '<p>'+value+'</p>';
+}
+
+async function loadArticle(){
+  const page=document.getElementById('page');
+  const slug=new URLSearchParams(location.search).get('slug');
+
+  if(!slug){
+    page.innerHTML='<div class="card">Game not found. Please open this page from the Games section.</div>';
+    return;
+  }
+
+  try{
+    const response=await fetch('/api/games?slug='+encodeURIComponent(slug));
+    if(!response.ok) throw new Error('Game not found');
+
+    const data=await response.json();
+    const game=data.game || data.games?.[0] || data;
+
+    if(!game || !game.name) throw new Error('Game not found');
+
+    const name=esc(game.name);
+    const logo=safeUrl(game.logo_url || game.image);
+    const download=safeUrl(game.download_url);
+    const description=game.short_description || '';
+    const article=game.full_description || '';
+
+    const tags=[
+      name,
+      name+' APK',
+      name+' Download',
+      name+' App',
+      name+' Login',
+      name+' Signup Bonus',
+      name+' Withdrawal'
+    ];
+
+    page.innerHTML=`
+      <section class="card game-top">
+        ${logo!=='#'?`<img class="game-logo" src="${esc(logo)}" alt="${name} Logo">`:''}
+        <h1>${name} – Game Details</h1>
+
+        <div class="info-row">
+          <div class="info bonus">
+            Signup Bonus
+            <strong>${esc(game.signup_bonus || 'Check in app')}</strong>
+          </div>
+          <div class="info withdraw">
+            Min. Withdrawal
+            <strong>${esc(game.min_withdrawal || 'Check in app')}</strong>
+          </div>
+        </div>
+
+        ${download!=='#'?`<a class="download" href="${esc(download)}" target="_blank" rel="nofollow noopener">⬇ Download Now</a>`:''}
+      </section>
+
+      <section class="card">
+        <h2>Description</h2>
+        <p>${esc(description || 'Read the complete information about '+name+'.')}</p>
+      </section>
+
+      <section class="card">
+        <h2>About ${name}</h2>
+        <div class="article-content">${formatArticle(article)}</div>
+      </section>
+
+      <section class="card">
+        <h2>How to Download & Install ${name}</h2>
+        <ol>
+          <li>Read the app information and check the download source.</li>
+          <li>Download the file only if you trust its source.</li>
+          <li>Review the permissions before installing.</li>
+          <li>Check the app's terms and local rules before using it.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Common Questions about ${name}</h2>
+
+        <details class="faq-item">
+          <summary>What is ${name}?</summary>
+          <div class="faq-answer">Read the description and full information above to learn about this app.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is a signup bonus available?</summary>
+          <div class="faq-answer">Check the current offer and its conditions inside the official app. Offers may change.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the minimum withdrawal?</summary>
+          <div class="faq-answer">Check the latest withdrawal rules and eligibility conditions in the app.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where can I find the download?</summary>
+          <div class="faq-answer">Use the Download Now button above, after checking that the source is trusted.</div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Related Tags</h2>
+        <div class="tags">
+          ${tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}
+        </div>
+      </section>
+
+      <section class="card similar">
+        <h2>Explore More Games</h2>
+        <a href="/">View All Games →</a>
+      </section>
+
+      <section class="notice">
+        <strong>Play responsibly.</strong>
+        Check the app's terms, safety, age requirements and local laws before using any real-money features.
+      </section>
+    `;
+
+    document.title=name+' – Details | YonoDiwaGamess';
+
+  }catch(error){
+    page.innerHTML='<section class="card"><h2>Article not available</h2><p>This game article could not be loaded. Please check whether the game is published in the Admin Panel.</p><a href="/">Go to Home</a></section>';
+  }
+}
+
+loadArticle();
+</script>
+
+</body>
+</html>
