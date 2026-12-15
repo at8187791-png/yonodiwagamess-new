@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YonoDiwa Games - Admin Panel</title>
+
+<style>
+:root{
+  --bg:#f3f6f7;
+  --ink:#172b35;
+  --teal:#126d68;
+  --gold:#f2b21b;
+  --line:#dfe7e9;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.6 Arial,sans-serif;
+}
+.wrap{
+  width:min(950px,calc(100% - 28px));
+  margin:30px auto;
+}
+header{
+  background:#142f3c;
+  color:white;
+  padding:20px;
+  border-radius:16px;
+  margin-bottom:20px;
+}
+header h1{margin:0;font-size:24px}
+header p{margin:5px 0 0;color:#cbdcdd}
+.box{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 5px 20px #18323c0a;
+}
+h2{margin-top:0}
+label{
+  display:block;
+  font-weight:700;
+  margin:15px 0 6px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccd8dc;
+  border-radius:9px;
+  font:inherit;
+  background:white;
+}
+textarea{
+  min-height:110px;
+  resize:vertical;
+}
+#article{
+  min-height:450px;
+}
+button{
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  font-weight:700;
+  cursor:pointer;
+  margin:8px 5px 0 0;
+}
+.primary{background:var(--teal);color:white}
+.gold{background:var(--gold);color:#342600}
+.danger{background:#b83232;color:white}
+.gray{background:#e8eeee;color:#243b43}
+.hidden{display:none}
+.message{
+  padding:12px;
+  border-radius:9px;
+  margin:12px 0;
+  display:none;
+}
+.success{background:#e4f6eb;color:#176337}
+.error{background:#ffe9e9;color:#a12222}
+.game{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  margin:12px 0;
+}
+.game strong{font-size:17px}
+.game small{display:block;color:#687981}
+.topline{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+@media(max-width:600px){
+  .wrap{margin:15px auto}
+  .box{padding:15px}
+  header h1{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <h1>YonoDiwa Games Admin</h1>
+  <p>Manage Games, Bonuses and Articles</p>
+</header>
+
+<!-- LOGIN -->
+<section class="box" id="loginBox">
+  <h2>Admin Login</h2>
+
+  <label>Admin Password</label>
+  <input type="password" id="password" placeholder="Enter admin password">
+
+  <button class="primary" onclick="login()">Login</button>
+
+  <div id="loginMsg" class="message error"></div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+
+  <div class="box topline">
+    <div>
+      <h2>Game Dashboard</h2>
+      <span id="totalGames">Loading games...</span>
+    </div>
+    <button class="danger" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- GAME FORM -->
+  <section class="box">
+    <h2 id="formTitle">Add New Game</h2>
+
+    <input type="hidden" id="gameId">
+
+    <label>Game Name *</label>
+    <input id="name" placeholder="Example: MGM Game">
+
+    <label>Game Slug *</label>
+    <input id="slug" placeholder="Example: mgm-game">
+
+    <label>Category</label>
+    <select id="category">
+      <option value="yono">Yono Game</option>
+      <option value="diwa">Diwa Game</option>
+      <option value="teen-patti">Teen Patti</option>
+      <option value="rummy">Rummy Game</option>
+      <option value="500-free-spin">500 Free Spin Cash Game</option>
+      <option value="1000-free-spin">1000 Free Spin Cash Game</option>
+    </select>
+
+    <label>Game Logo URL</label>
+    <input id="logo" placeholder="Paste image URL">
+
+    <label>Signup Bonus</label>
+    <input id="bonus" placeholder="Enter bonus information">
+
+    <label>Minimum Withdrawal</label>
+    <input id="withdrawal" placeholder="Enter minimum withdrawal">
+
+    <label>Download Link</label>
+    <input id="download" placeholder="Paste official download URL">
+
+    <label>Short Description</label>
+    <textarea id="shortDescription" placeholder="Short description for game card"></textarea>
+
+    <label>Full Article / Game Description</label>
+    <textarea id="article" placeholder="Write your complete article here. You can write a very long article..."></textarea>
+
+    <label>Publication Status</label>
+    <select id="status">
+      <option value="draft">Draft</option>
+      <option value="published">Published</option>
+    </select>
+
+    <div id="formMsg" class="message"></div>
+
+    <button class="primary" onclick="saveGame()">Save Game</button>
+    <button class="gray" onclick="resetForm()">Clear Form</button>
+  </section>
+
+  <!-- GAME LIST -->
+  <section class="box">
+    <div class="topline">
+      <h2>All Games</h2>
+      <button class="gray" onclick="loadGames()">Refresh</button>
+    </div>
+
+    <div id="gamesList">Loading...</div>
+  </section>
+
+</section>
+</div>
+
+<script>
+let token = "";
+let games = [];
+
+const $ = id => document.getElementById(id);
+
+function showMessage(id, message, type){
+  const el = $(id);
+  el.textContent = message;
+  el.className = "message " + type;
+  el.style.display = "block";
+}
+
+async function api(url, options = {}){
+  const response = await fetch(url, {
+    ...options,
+    headers:{
+      "Content-Type":"application/json",
+      "Authorization":"Bearer " + token,
+      ...(options.headers || {})
+    }
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if(!response.ok){
+    throw new Error(data.error || "Request failed");
+  }
+
+  return data;
+}
+
+async function login(){
+  const password = $("password").value.trim();
+
+  if(!password){
+    showMessage("loginMsg","Please enter your password.","error");
+    return;
+  }
+
+  token = password;
+
+  try{
+    await loadGames();
+
+    $("loginBox").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+
+    sessionStorage.setItem("yd_admin_token",token);
+  }catch(error){
+    token = "";
+    showMessage("loginMsg",error.message,"error");
+  }
+}
+
+function logout(){
+  token = "";
+  sessionStorage.removeItem("yd_admin_token");
+  $("dashboard").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+  $("password").value = "";
+}
+
+async function loadGames(){
+  const data = await api("/api/games?admin=1");
+  games = data.games || [];
+
+  $("totalGames").textContent = "Total Games: " + games.length;
+
+  if(!games.length){
+    $("gamesList").innerHTML = "<p>No games added yet.</p>";
+    return;
+  }
+
+  $("gamesList").innerHTML = games.map(game => `
+    <div class="game">
+      <strong>${escapeHTML(game.name)}</strong>
+      <small>Slug: ${escapeHTML(game.slug)}</small>
+      <small>Status: ${escapeHTML(game.status || "draft")}</small>
+      <button class="gold" onclick="editGame(${Number(game.id)})">Edit</button>
+      <button class="danger" onclick="deleteGame(${Number(game.id)})">Delete</button>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function makeSlug(value){
+  return value.toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
+}
+
+$("name").addEventListener("input",()=>{
+  if(!$("gameId").value){
+    $("slug").value = makeSlug($("name").value);
+  }
+});
+
+function resetForm(){
+  $("gameId").value = "";
+  $("name").value = "";
+  $("slug").value = "";
+  $("category").value = "yono";
+  $("logo").value = "";
+  $("bonus").value = "";
+  $("withdrawal").value = "";
+  $("download").value = "";
+  $("shortDescription").value = "";
+  $("article").value = "";
+  $("status").value = "draft";
+  $("formTitle").textContent = "Add New Game";
+  $("formMsg").style.display = "none";
+}
+
+function editGame(id){
+  const game = games.find(item => Number(item.id) === id);
+  if(!game) return;
+
+  $("gameId").value = game.id;
+  $("name").value = game.name || "";
+  $("slug").value = game.slug || "";
+  $("category").value = game.category_slug || "yono";
+  $("logo").value = game.logo_url || "";
+  $("bonus").value = game.signup_bonus || "";
+  $("withdrawal").value = game.min_withdrawal || "";
+  $("download").value = game.download_url || "";
+  $("shortDescription").value = game.short_description || "";
+  $("article").value = game.full_description || "";
+  $("status").value = game.status || "draft";
+
+  $("formTitle").textContent = "Edit Game";
+  $("formMsg").style.display = "none";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function saveGame(){
+  const id = $("gameId").value;
+  const name = $("name").value.trim();
+  const slug = $("slug").value.trim();
+
+  if(!name || !slug){
+    showMessage("formMsg","Game Name and Slug are required.","error");
+    return;
+  }
+
+  const data = {
+    id: id ? Number(id) : undefined,
+    name,
+    slug,
+    category_slug:$("category").value,
+    logo_url:$("logo").value.trim(),
+    signup_bonus:$("bonus").value.trim(),
+    min_withdrawal:$("withdrawal").value.trim(),
+    download_url:$("download").value.trim(),
+    short_description:$("shortDescription").value.trim(),
+    full_description:$("article").value,
+    status:$("status").value
+  };
+
+  try{
+    if(id){
+      await api("/api/games",{
+        method:"PUT",
+        body:JSON.stringify(data)
+      });
+    }else{
+      await api("/api/games",{
+        method:"POST",
+        body:JSON.stringify(data)
+      });
+    }
+
+    showMessage("formMsg","Game saved successfully!","success");
+    resetForm();
+    await loadGames();
+
+  }catch(error){
+    showMessage("formMsg",error.message,"error");
+  }
+}
+
+async function deleteGame(id){
+  if(!confirm("Are you sure you want to delete this game?")) return;
+
+  try{
+    await api("/api/games?id=" + encodeURIComponent(id),{
+      method:"DELETE"
+    });
+
+    await loadGames();
+    alert("Game deleted successfully.");
+
+  }catch(error){
+    alert(error.message);
+  }
+}
+
+window.addEventListener("load",async()=>{
+  const saved = sessionStorage.getItem("yd_admin_token");
+
+  if(saved){
+    token = saved;
+
+    try{
+      await loadGames();
+      $("loginBox").classList.add("hidden");
+      $("dashboard").classList.remove("hidden");
+    }catch(error){
+      logout();
+    }
+  }
+});
+</script>
+
+</body>
+</html>
