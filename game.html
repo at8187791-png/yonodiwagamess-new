@@ -22,7 +22,7 @@ header{
   top:0;
   z-index:100;
   background:#fff;
-  padding:15px 20px;
+  padding:10px 20px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -30,12 +30,17 @@ header{
 }
 
 .brand{
-  color:#075d43;
-  font-size:23px;
-  font-weight:800;
+  display:flex;
+  align-items:center;
+  text-decoration:none;
 }
 
-.brand span{color:#d69b18}
+.header-logo{
+  width:230px;
+  height:65px;
+  object-fit:contain;
+  display:block;
+}
 
 .menu{
   background:#e9f5ef;
@@ -192,9 +197,7 @@ p{font-size:17px;margin:0 0 16px}
   font-size:17px;
 }
 
-.article-content li{
-  margin-bottom:9px;
-}
+.article-content li{margin-bottom:9px}
 
 .article-content img{
   display:block;
@@ -329,6 +332,40 @@ p{font-size:17px;margin:0 0 16px}
   font-size:15px;
 }
 
+/* Telegram */
+.telegram-section{
+  background:linear-gradient(135deg,#e8f7ff,#f0f9ff);
+  border:1px solid #b9def5;
+  border-radius:22px;
+  padding:25px 18px;
+  margin-bottom:22px;
+  text-align:center;
+}
+
+.telegram-section h2{
+  color:#075985;
+  margin-bottom:10px;
+}
+
+.telegram-section p{
+  color:#456477;
+  font-size:16px;
+  margin-bottom:18px;
+}
+
+.telegram-btn{
+  display:block;
+  max-width:350px;
+  margin:auto;
+  padding:14px 18px;
+  border-radius:40px;
+  background:#168bd2;
+  color:white!important;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:bold;
+}
+
 /* Notice */
 .notice{
   background:#fff8df;
@@ -339,7 +376,7 @@ p{font-size:17px;margin:0 0 16px}
   margin-bottom:22px;
 }
 
-/* Homepage style footer */
+/* Footer */
 .site-footer{
   background:#004c36;
   color:#b9ded0;
@@ -352,14 +389,15 @@ p{font-size:17px;margin:0 0 16px}
   margin:auto;
 }
 
-.footer-brand{
-  font-size:27px;
-  font-weight:800;
-  color:#fff;
+.footer-logo{
+  width:260px;
+  max-width:100%;
+  height:75px;
+  object-fit:contain;
+  display:block;
   margin-bottom:12px;
+  border-radius:10px;
 }
-
-.footer-brand span{color:#e5b52c}
 
 .footer-intro{
   max-width:650px;
@@ -418,6 +456,12 @@ p{font-size:17px;margin:0 0 16px}
   h1{font-size:25px}
   h2{font-size:21px}
   p{font-size:16px}
+
+  .header-logo{
+    width:185px;
+    height:55px;
+  }
+
   .related-grid{gap:9px}
   .related-game{padding:8px;gap:8px}
   .related-game img{width:45px;height:45px}
@@ -432,7 +476,13 @@ p{font-size:17px;margin:0 0 16px}
 <body>
 
 <header>
-  <div class="brand">YD <span>YonoDiwa Games</span></div>
+  <a class="brand" href="/">
+    <img
+      class="header-logo"
+      src="/a_clean_vector_style_app_game_logo_on_a_dark_green.png"
+      alt="YonoDiwa Games">
+  </a>
+
   <button class="menu" id="menuBtn" type="button"
   aria-label="Open menu" aria-expanded="false">☰</button>
 </header>
@@ -451,7 +501,10 @@ p{font-size:17px;margin:0 0 16px}
 <footer class="site-footer">
   <div class="footer-inner">
 
-    <div class="footer-brand">YD <span>YonoDiwa Games</span></div>
+    <img
+      class="footer-logo"
+      src="/a_clean_vector_style_app_game_logo_on_a_dark_green.png"
+      alt="YonoDiwa Games">
 
     <p class="footer-intro">
       YonoDiwa Games is an independent information directory.
@@ -538,8 +591,7 @@ function safeUrl(value){
   }catch(e){return '#'}
 }
 
-/* Remove duplicate FAQ text from the article.
-   The designed FAQ accordion below will remain. */
+/* Remove duplicate FAQ section from article text */
 function removeDuplicateFaq(text){
   const lines=String(text || '').split(/\r?\n/);
   const kept=[];
@@ -599,16 +651,14 @@ function formatArticle(text){
       continue;
     }
 
-    /* Markdown headings */
     if(/^#{1,3}\s+/.test(raw)){
       flushAll();
-      const level=(raw.match(/^#+/)[0].length);
+      const level=raw.match(/^#+/)[0].length;
       const tag=level===1?'h2':'h3';
       output+='<'+tag+'>'+esc(raw.replace(/^#{1,3}\s+/,''))+'</'+tag+'>';
       continue;
     }
 
-    /* Markdown images */
     const mdImage=raw.match(/^!\[(.*?)\]\((https?:\/\/[^)]+)\)$/i);
     if(mdImage){
       flushAll();
@@ -616,14 +666,12 @@ function formatArticle(text){
       continue;
     }
 
-    /* Standalone image URLs */
     if(/^https?:\/\/\S+\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(raw)){
       flushAll();
       output+='<img src="'+esc(safeUrl(raw))+'" alt="Game image" loading="lazy">';
       continue;
     }
 
-    /* Bullets */
     if(/^[-*•]\s+/.test(raw)){
       flushParagraph();
       if(listType!=='ul'){
@@ -634,7 +682,6 @@ function formatArticle(text){
       continue;
     }
 
-    /* Numbered list */
     if(/^\d+[.)]\s+/.test(raw)){
       flushParagraph();
       if(listType!=='ol'){
@@ -647,7 +694,6 @@ function formatArticle(text){
 
     flushList();
 
-    /* Bold or short heading-like lines */
     const isHeading=
       raw.length<=75 &&
       !/[.!?।]$/.test(raw) &&
@@ -665,7 +711,6 @@ function formatArticle(text){
 
   flushAll();
 
-  /* Basic bold and italic formatting */
   output=output
     .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
     .replace(/\*(.*?)\*/g,'<em>$1</em>');
@@ -673,7 +718,7 @@ function formatArticle(text){
   return output;
 }
 
-/* Related games: select up to 10 random published games */
+/* Random related games */
 function shuffleArray(array){
   const result=[...array];
 
@@ -765,7 +810,6 @@ async function loadArticle(){
     ];
 
     page.innerHTML=`
-      <!-- Main game card: design intentionally unchanged -->
       <section class="card game-top">
         ${logo!=='#'?`<img class="game-logo" src="${esc(logo)}" alt="${name} Logo">`:''}
 
@@ -845,6 +889,7 @@ async function loadArticle(){
           </div>
           <a href="/#games">View all games →</a>
         </div>
+
         <div class="related-grid" id="relatedGames">
           <p class="related-empty">Loading related games...</p>
         </div>
@@ -854,6 +899,20 @@ async function loadArticle(){
         <strong>Play responsibly.</strong>
         Check the app's terms, safety, age requirements and local laws before using any real-money features.
       </section>
+
+      <section class="telegram-section">
+        <h2>📢 Join Our Telegram Channel</h2>
+        <p>
+          Join YonoDiwa Games on Telegram to get the latest
+          game updates, new app information and announcements.
+        </p>
+        <a class="telegram-btn"
+           href="https://t.me/+B3tzipSXzJxkY2Y1"
+           target="_blank"
+           rel="noopener noreferrer">
+          ✈ Join Telegram Channel
+        </a>
+      </section>
     `;
 
     document.title=game.name+' – Details | YonoDiwaGamess';
@@ -861,7 +920,21 @@ async function loadArticle(){
     loadRelatedGames(game.slug);
 
   }catch(error){
-    page.innerHTML='<section class="card"><h2>Article not available</h2><p>This game article could not be loaded. Please check whether the game is published in the Admin Panel.</p><a href="/">Go to Home</a></section>';
+    console.error("Article loading error:", error);
+
+    page.innerHTML=`
+      <section class="card">
+        <h2>Article not available</h2>
+
+        <p>
+          This game article could not be loaded.
+          Please check whether the game is published
+          in the Admin Panel.
+        </p>
+
+        <a href="/">Go to Home</a>
+      </section>
+    `;
   }
 }
 
