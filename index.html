@@ -1,170 +1,296 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YonoDiwa Games – Game App Guides & Information</title>
-<meta name="description" content="Explore Yono, Diwa and rummy game app guides, individual game information pages and helpful installation checks.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>YonoDiwa Games – Latest Yono & Diwa Games</title>
+
+<meta name="description" content="Explore latest Yono Games, Diwa Games and Rummy apps. Find game information, signup bonus details and download links.">
+
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="assets/style.css">
+
+<style>
+/* HOMEPAGE */
+.home-section{padding:45px 0 25px}
+.home-heading{margin-bottom:22px}
+.home-heading h1{font-size:2.2rem;margin:0 0 8px}
+.home-heading p{color:#65757d;margin:0}
+.search-box{width:100%;padding:15px 18px;border:1px solid #e1e8e8;border-radius:15px;font-size:16px;margin:20px 0 25px;background:white}
+.latest-title{margin:10px 0 20px}
+.latest-title small{color:#126d68;font-weight:850;letter-spacing:2px}
+.latest-title h2{font-size:2rem;margin:5px 0}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.game-card{background:#fff;border:1px solid #e5ebed;border-radius:23px;padding:16px;box-shadow:0 7px 24px #18323c0c;min-width:0}
+.game-logo{height:145px;background:#eaf3ef;border-radius:17px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;overflow:hidden}
+.game-logo img{width:100%;height:100%;object-fit:contain}
+.logo-placeholder{color:#176e69;font-size:14px;font-weight:700}
+.game-card h3{font-size:1.2rem;margin:0 0 12px}
+.bonus-box{background:#fff8e4;border:1px solid #f1dfa7;border-radius:15px;padding:12px;margin-bottom:12px;min-height:66px}
+.bonus-label{display:block;color:#735e2d;font-size:14px}
+.bonus-value{font-size:19px;font-weight:850;color:#624600;min-height:24px}
+.withdrawal{font-size:14px;color:#65757d;margin:12px 2px 18px;min-height:22px}
+.withdrawal strong{color:#172b35}
+.download-btn{display:flex;align-items:center;justify-content:center;gap:9px;background:#dc2626;color:white!important;padding:13px 10px;border-radius:30px;font-size:16px;font-weight:850;text-align:center;box-shadow:0 5px 12px #dc262633}
+.download-btn:hover{background:#b91c1c}
+.download-btn.disabled{opacity:.65;cursor:not-allowed}
+.game-details{display:block;text-align:center;color:#126d68;font-weight:750;margin-top:13px}
+.no-games{display:none;background:white;padding:20px;border-radius:15px;color:#65757d}
+.footer-main{background:#004b36;color:#d2e5df;margin-top:45px;padding:38px 0 20px}
+.footer-main a{color:#c4ddd5}
+.footer-main a:hover{color:#ffd34f}
+.footer-brand{font-size:24px;font-weight:900;color:white;margin-bottom:15px}
+.footer-brand span{color:#ffd34f}
+.footer-about{max-width:650px;line-height:1.7;margin-bottom:28px}
+.footer-columns{display:grid;grid-template-columns:1fr 1fr;gap:28px 35px}
+.footer-column h3{font-size:15px;letter-spacing:2px;color:#ffd34f;margin:0 0 15px}
+.footer-column a{display:block;margin:0 0 12px;font-size:15px}
+.footer-categories{display:flex;flex-wrap:wrap;gap:12px 20px}
+.footer-categories a{display:inline-block}
+.footer-disclaimer{border-top:1px solid #ffffff20;margin-top:30px;padding-top:22px;line-height:1.8;font-size:13px;color:#b9d3ca}
+.footer-bottom{text-align:center;border-top:1px solid #ffffff20;margin-top:20px;padding-top:18px;font-size:13px;color:#b9d3ca}
+@media(max-width:600px){
+ .home-section{padding-top:30px}
+ .home-heading h1{font-size:1.9rem}
+ .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .game-card{padding:10px;border-radius:19px}
+ .game-logo{height:105px}
+ .game-card h3{font-size:15px}
+ .bonus-box{padding:9px;min-height:62px}
+ .bonus-label{font-size:12px}
+ .bonus-value{font-size:17px}
+ .withdrawal{font-size:12px}
+ .download-btn{font-size:13px;padding:12px 5px}
+ .footer-columns{gap:22px 18px}
+ .footer-column a{font-size:14px}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-<div class="wrap nav">
-<a class="brand" href="index.html"><b>YD</b>YonoDiwa <em>Games</em></a>
-<nav class="links">
-<a href="index.html">Home</a>
-<a href="#games">Games</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-</nav>
-</div>
+ <div class="wrap nav">
+  <a class="brand" href="index.html"><b>YD</b>YonoDiwa <em>Games</em></a>
+  <nav class="links">
+   <a href="index.html">Home</a>
+   <a href="#games">Games</a>
+   <a href="about.html">About</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+ </div>
 </header>
 
 <main>
 
-<section class="section wrap">
-<div class="heading">
-<div>
-<h2 id="games">Explore Games</h2>
-<p class="muted">Choose a game to read its information guide.</p>
-</div>
-<input id="search" type="search" placeholder="Search games..." aria-label="Search games">
-</div>
+<section class="home-section wrap" id="games">
 
-<div class="grid" id="grid">
+ <div class="home-heading">
+  <h1>Explore Games</h1>
+  <p>Choose a game to explore its information and details.</p>
+ </div>
 
-<article class="card" data-search="mgm game rummy & card games">
-<div class="row">
-<div class="icon">MGM</div>
-<div>
-<h3>MGM Game</h3>
-<span class="tag">Rummy & Card Games</span>
-</div>
-</div>
-<p>Read the MGM Game app guide, review general information and check important details before installing.</p>
-<div class="cardfoot">
-<span>App guide</span>
-<a href="games/mgm-game/">View details →</a>
-</div>
-</article>
+ <input
+  class="search-box"
+  id="search"
+  type="search"
+  placeholder="Search games..."
+  aria-label="Search games">
 
-<article class="card" data-search="rush gala rummy & card games">
-<div class="row">
-<div class="icon">RG</div>
-<div>
-<h3>Rush Gala</h3>
-<span class="tag">Rummy & Card Games</span>
-</div>
-</div>
-<p>Read the Rush Gala app guide, review general information and check important details before installing.</p>
-<div class="cardfoot">
-<span>App guide</span>
-<a href="games/rush-gala/">View details →</a>
-</div>
-</article>
+ <div class="latest-title">
+  <small>RECENTLY ADDED</small>
+  <h2>Latest Games</h2>
+ </div>
 
-<article class="card" data-search="yono rummy rummy & card games">
-<div class="row">
-<div class="icon">YR</div>
-<div>
-<h3>Yono Rummy</h3>
-<span class="tag">Rummy & Card Games</span>
-</div>
-</div>
-<p>Read the Yono Rummy app guide, review general information and check important details before installing.</p>
-<div class="cardfoot">
-<span>App guide</span>
-<a href="games/yono-rummy/">View details →</a>
-</div>
-</article>
+ <div class="game-grid" id="grid">
 
-<article class="card" data-search="diwa vip yono & diwa games">
-<div class="row">
-<div class="icon">DV</div>
-<div>
-<h3>Diwa VIP</h3>
-<span class="tag">Yono & Diwa Games</span>
-</div>
-</div>
-<p>Read the Diwa VIP app guide, review general information and check important details before installing.</p>
-<div class="cardfoot">
-<span>App guide</span>
-<a href="games/diwa-vip/">View details →</a>
-</div>
-</article>
+  <!-- MGM GAME -->
+  <article class="game-card" data-search="mgm game rummy">
+   <div class="game-logo">
+    <span class="logo-placeholder">Game Logo</span>
+   </div>
+   <h3>MGM Game</h3>
+   <div class="bonus-box">
+    <span class="bonus-label">Signup Bonus</span>
+    <div class="bonus-value"></div>
+   </div>
+   <div class="withdrawal">Min. withdrawal <strong></strong></div>
+   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
+   <a class="game-details" href="games/mgm-game/">View Details →</a>
+  </article>
 
-<article class="card" data-search="inr rummy rummy & card games">
-<div class="row">
-<div class="icon">INR</div>
-<div>
-<h3>INR Rummy</h3>
-<span class="tag">Rummy & Card Games</span>
-</div>
-</div>
-<p>Read the INR Rummy app guide, review general information and check important details before installing.</p>
-<div class="cardfoot">
-<span>App guide</span>
-<a href="games/inr-rummy/">View details →</a>
-</div>
-</article>
+  <!-- RUSH GALA -->
+  <article class="game-card" data-search="rush gala rummy">
+   <div class="game-logo">
+    <span class="logo-placeholder">Game Logo</span>
+   </div>
+   <h3>Rush Gala</h3>
+   <div class="bonus-box">
+    <span class="bonus-label">Signup Bonus</span>
+    <div class="bonus-value"></div>
+   </div>
+   <div class="withdrawal">Min. withdrawal <strong></strong></div>
+   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
+   <a class="game-details" href="games/rush-gala/">View Details →</a>
+  </article>
 
-<article class="card" data-search="money rummy rummy & card games">
-<div class="row">
-<div class="icon">MR</div>
-<div>
-<h3>Money Rummy</h3>
-<span class="tag">Rummy & Card Games</span>
-</div>
-</div>
-<p>Read the Money Rummy app guide, review general information and check important details before installing.</p>
-<div class="cardfoot">
-<span>App guide</span>
-<a href="games/money-rummy/">View details →</a>
-</div>
-</article>
+  <!-- YONO RUMMY -->
+  <article class="game-card" data-search="yono rummy">
+   <div class="game-logo">
+    <span class="logo-placeholder">Game Logo</span>
+   </div>
+   <h3>Yono Rummy</h3>
+   <div class="bonus-box">
+    <span class="bonus-label">Signup Bonus</span>
+    <div class="bonus-value"></div>
+   </div>
+   <div class="withdrawal">Min. withdrawal <strong></strong></div>
+   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
+   <a class="game-details" href="games/yono-rummy/">View Details →</a>
+  </article>
 
-</div>
+  <!-- DIWA VIP -->
+  <article class="game-card" data-search="diwa vip yono diwa">
+   <div class="game-logo">
+    <span class="logo-placeholder">Game Logo</span>
+   </div>
+   <h3>Diwa VIP</h3>
+   <div class="bonus-box">
+    <span class="bonus-label">Signup Bonus</span>
+    <div class="bonus-value"></div>
+   </div>
+   <div class="withdrawal">Min. withdrawal <strong></strong></div>
+   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
+   <a class="game-details" href="games/diwa-vip/">View Details →</a>
+  </article>
 
-<div class="empty" id="empty">No matching games found. Try another name.</div>
+  <!-- INR RUMMY -->
+  <article class="game-card" data-search="inr rummy">
+   <div class="game-logo">
+    <span class="logo-placeholder">Game Logo</span>
+   </div>
+   <h3>INR Rummy</h3>
+   <div class="bonus-box">
+    <span class="bonus-label">Signup Bonus</span>
+    <div class="bonus-value"></div>
+   </div>
+   <div class="withdrawal">Min. withdrawal <strong></strong></div>
+   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
+   <a class="game-details" href="games/inr-rummy/">View Details →</a>
+  </article>
+
+  <!-- MONEY RUMMY -->
+  <article class="game-card" data-search="money rummy">
+   <div class="game-logo">
+    <span class="logo-placeholder">Game Logo</span>
+   </div>
+   <h3>Money Rummy</h3>
+   <div class="bonus-box">
+    <span class="bonus-label">Signup Bonus</span>
+    <div class="bonus-value"></div>
+   </div>
+   <div class="withdrawal">Min. withdrawal <strong></strong></div>
+   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
+   <a class="game-details" href="games/money-rummy/">View Details →</a>
+  </article>
+
+ </div>
+
+ <div class="no-games" id="empty">No matching games found. Try another name.</div>
 
 </section>
 </main>
 
-<footer>
-<div class="wrap">
-<b>YonoDiwa Games</b>
+<!-- FOOTER -->
+<footer class="footer-main">
+ <div class="wrap">
 
-<p class="disclaimer">
-Independent informational website. We are not the owner or operator of the apps mentioned. Offers, availability and terms may change. Verify details with the official provider and follow applicable local laws.
-</p>
+  <div class="footer-brand">YonoDiwa <span>Games</span></div>
 
-<div class="footlinks">
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="privacy.html">Privacy</a>
-<a href="disclaimer.html">Disclaimer</a>
-</div>
+  <p class="footer-about">
+   YonoDiwa Games is an independent information directory.
+   Explore game app guides, discover different categories and
+   find useful information about gaming applications in one place.
+  </p>
 
-<p class="disclaimer">© 2026 YonoDiwa Games.</p>
-</div>
+  <div class="footer-columns">
+
+   <div class="footer-column">
+    <h3>EXPLORE</h3>
+    <a href="#games">All Games</a>
+    <a href="#categories">All Categories</a>
+    <a href="#games">Game Lists</a>
+    <a href="#trending">Blog</a>
+    <a href="faq.html">FAQ</a>
+    <a href="#search">Search</a>
+   </div>
+
+   <div class="footer-column">
+    <h3>INFORMATION</h3>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms and Conditions</a>
+    <a href="disclaimer.html">Disclaimer</a>
+    <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+    <a href="responsible-gaming.html">Responsible Gaming</a>
+   </div>
+
+   <div class="footer-column" style="grid-column:1/-1" id="categories">
+    <h3>CATEGORIES</h3>
+    <div class="footer-categories">
+     <a href="#games">Yono Games</a>
+     <a href="#games">New Yono Games</a>
+     <a href="#games">Rummy</a>
+     <a href="#games">Diwa Games</a>
+     <a href="#games">Jaiho Games</a>
+     <a href="#games">777 Games</a>
+     <a href="#games">Spin Games</a>
+    </div>
+   </div>
+
+   <div class="footer-column" style="grid-column:1/-1" id="trending">
+    <h3>TRENDING GAME LISTS</h3>
+    <a href="#games">Latest Game Apps</a>
+    <a href="#games">New Yono Games</a>
+    <a href="#games">Rummy Games</a>
+   </div>
+
+  </div>
+
+  <div class="footer-disclaimer">
+   🛡️ YonoDiwa Games is an independent third-party information website.
+   We do not develop, publish or operate the games listed here.
+   Game availability, offers and terms may change. Always verify
+   information with the official provider and follow the laws applicable
+   in your location. Real-money gaming may be restricted or prohibited
+   in some locations. Check applicable age and legal requirements.
+  </div>
+
+  <div class="footer-bottom">
+   © 2026 YonoDiwa Games. All Rights Reserved.
+  </div>
+
+ </div>
 </footer>
 
 <script>
-const s = document.getElementById('search');
+const search = document.getElementById('search');
+const cards = document.querySelectorAll('.game-card');
+const empty = document.getElementById('empty');
 
-s.addEventListener('input', () => {
-let q = s.value.toLowerCase(), n = 0;
+search.addEventListener('input', function(){
+ const query = this.value.toLowerCase().trim();
+ let count = 0;
 
-document.querySelectorAll('.card').forEach(c => {
-let ok = c.dataset.search.includes(q);
-c.style.display = ok ? '' : 'none';
-if (ok) n++;
-});
+ cards.forEach(card => {
+  const match = card.dataset.search.toLowerCase().includes(query);
+  card.style.display = match ? '' : 'none';
+  if(match) count++;
+ });
 
-document.getElementById('empty').style.display = n ? 'none' : 'block';
+ empty.style.display = count ? 'none' : 'block';
 });
 </script>
 
