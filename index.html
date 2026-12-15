@@ -5,14 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>YonoDiwa Games – Latest Yono & Diwa Games</title>
-
-<meta name="description" content="Explore latest Yono Games, Diwa Games and Rummy apps. Find game information, signup bonus details and download links.">
-
+<meta name="description" content="Explore game information, features and app guides on YonoDiwa Games.">
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="assets/style.css">
 
 <style>
-/* HOMEPAGE */
 .home-section{padding:45px 0 25px}
 .home-heading{margin-bottom:22px}
 .home-heading h1{font-size:2.2rem;margin:0 0 8px}
@@ -32,11 +29,11 @@
 .bonus-value{font-size:19px;font-weight:850;color:#624600;min-height:24px}
 .withdrawal{font-size:14px;color:#65757d;margin:12px 2px 18px;min-height:22px}
 .withdrawal strong{color:#172b35}
-.download-btn{display:flex;align-items:center;justify-content:center;gap:9px;background:#dc2626;color:white!important;padding:13px 10px;border-radius:30px;font-size:16px;font-weight:850;text-align:center;box-shadow:0 5px 12px #dc262633}
-.download-btn:hover{background:#b91c1c}
-.download-btn.disabled{opacity:.65;cursor:not-allowed}
+.download-btn{display:flex;align-items:center;justify-content:center;gap:9px;background:#dc2626;color:white!important;padding:13px 10px;border-radius:30px;font-size:16px;font-weight:850;text-align:center}
+.download-btn.disabled{opacity:.5;pointer-events:none}
 .game-details{display:block;text-align:center;color:#126d68;font-weight:750;margin-top:13px}
 .no-games{display:none;background:white;padding:20px;border-radius:15px;color:#65757d}
+.loading{background:white;padding:20px;border-radius:15px;color:#65757d}
 .footer-main{background:#004b36;color:#d2e5df;margin-top:45px;padding:38px 0 20px}
 .footer-main a{color:#c4ddd5}
 .footer-main a:hover{color:#ffd34f}
@@ -47,23 +44,23 @@
 .footer-column h3{font-size:15px;letter-spacing:2px;color:#ffd34f;margin:0 0 15px}
 .footer-column a{display:block;margin:0 0 12px;font-size:15px}
 .footer-categories{display:flex;flex-wrap:wrap;gap:12px 20px}
-.footer-categories a{display:inline-block}
 .footer-disclaimer{border-top:1px solid #ffffff20;margin-top:30px;padding-top:22px;line-height:1.8;font-size:13px;color:#b9d3ca}
 .footer-bottom{text-align:center;border-top:1px solid #ffffff20;margin-top:20px;padding-top:18px;font-size:13px;color:#b9d3ca}
+
 @media(max-width:600px){
- .home-section{padding-top:30px}
- .home-heading h1{font-size:1.9rem}
- .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .game-card{padding:10px;border-radius:19px}
- .game-logo{height:105px}
- .game-card h3{font-size:15px}
- .bonus-box{padding:9px;min-height:62px}
- .bonus-label{font-size:12px}
- .bonus-value{font-size:17px}
- .withdrawal{font-size:12px}
- .download-btn{font-size:13px;padding:12px 5px}
- .footer-columns{gap:22px 18px}
- .footer-column a{font-size:14px}
+.home-section{padding-top:30px}
+.home-heading h1{font-size:1.9rem}
+.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game-card{padding:10px;border-radius:19px}
+.game-logo{height:105px}
+.game-card h3{font-size:15px}
+.bonus-box{padding:9px;min-height:62px}
+.bonus-label{font-size:12px}
+.bonus-value{font-size:17px}
+.withdrawal{font-size:12px}
+.download-btn{font-size:13px;padding:12px 5px}
+.footer-columns{gap:22px 18px}
+.footer-column a{font-size:14px}
 }
 </style>
 </head>
@@ -83,7 +80,6 @@
 </header>
 
 <main>
-
 <section class="home-section wrap" id="games">
 
  <div class="home-heading">
@@ -91,118 +87,22 @@
   <p>Choose a game to explore its information and details.</p>
  </div>
 
- <input
-  class="search-box"
-  id="search"
-  type="search"
-  placeholder="Search games..."
-  aria-label="Search games">
+ <input class="search-box" id="search" type="search"
+ placeholder="Search games..." aria-label="Search games">
 
  <div class="latest-title">
   <small>RECENTLY ADDED</small>
   <h2>Latest Games</h2>
  </div>
 
- <div class="game-grid" id="grid">
+ <div class="game-grid" id="grid"></div>
 
-  <!-- MGM GAME -->
-  <article class="game-card" data-search="mgm game rummy">
-   <div class="game-logo">
-    <span class="logo-placeholder">Game Logo</span>
-   </div>
-   <h3>MGM Game</h3>
-   <div class="bonus-box">
-    <span class="bonus-label">Signup Bonus</span>
-    <div class="bonus-value"></div>
-   </div>
-   <div class="withdrawal">Min. withdrawal <strong></strong></div>
-   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
-   <a class="game-details" href="games/mgm-game/">View Details →</a>
-  </article>
-
-  <!-- RUSH GALA -->
-  <article class="game-card" data-search="rush gala rummy">
-   <div class="game-logo">
-    <span class="logo-placeholder">Game Logo</span>
-   </div>
-   <h3>Rush Gala</h3>
-   <div class="bonus-box">
-    <span class="bonus-label">Signup Bonus</span>
-    <div class="bonus-value"></div>
-   </div>
-   <div class="withdrawal">Min. withdrawal <strong></strong></div>
-   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
-   <a class="game-details" href="games/rush-gala/">View Details →</a>
-  </article>
-
-  <!-- YONO RUMMY -->
-  <article class="game-card" data-search="yono rummy">
-   <div class="game-logo">
-    <span class="logo-placeholder">Game Logo</span>
-   </div>
-   <h3>Yono Rummy</h3>
-   <div class="bonus-box">
-    <span class="bonus-label">Signup Bonus</span>
-    <div class="bonus-value"></div>
-   </div>
-   <div class="withdrawal">Min. withdrawal <strong></strong></div>
-   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
-   <a class="game-details" href="games/yono-rummy/">View Details →</a>
-  </article>
-
-  <!-- DIWA VIP -->
-  <article class="game-card" data-search="diwa vip yono diwa">
-   <div class="game-logo">
-    <span class="logo-placeholder">Game Logo</span>
-   </div>
-   <h3>Diwa VIP</h3>
-   <div class="bonus-box">
-    <span class="bonus-label">Signup Bonus</span>
-    <div class="bonus-value"></div>
-   </div>
-   <div class="withdrawal">Min. withdrawal <strong></strong></div>
-   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
-   <a class="game-details" href="games/diwa-vip/">View Details →</a>
-  </article>
-
-  <!-- INR RUMMY -->
-  <article class="game-card" data-search="inr rummy">
-   <div class="game-logo">
-    <span class="logo-placeholder">Game Logo</span>
-   </div>
-   <h3>INR Rummy</h3>
-   <div class="bonus-box">
-    <span class="bonus-label">Signup Bonus</span>
-    <div class="bonus-value"></div>
-   </div>
-   <div class="withdrawal">Min. withdrawal <strong></strong></div>
-   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
-   <a class="game-details" href="games/inr-rummy/">View Details →</a>
-  </article>
-
-  <!-- MONEY RUMMY -->
-  <article class="game-card" data-search="money rummy">
-   <div class="game-logo">
-    <span class="logo-placeholder">Game Logo</span>
-   </div>
-   <h3>Money Rummy</h3>
-   <div class="bonus-box">
-    <span class="bonus-label">Signup Bonus</span>
-    <div class="bonus-value"></div>
-   </div>
-   <div class="withdrawal">Min. withdrawal <strong></strong></div>
-   <a class="download-btn disabled" href="javascript:void(0)" aria-disabled="true">⬇ Download Now</a>
-   <a class="game-details" href="games/money-rummy/">View Details →</a>
-  </article>
-
- </div>
-
- <div class="no-games" id="empty">No matching games found. Try another name.</div>
+ <div class="loading" id="loading">Loading games...</div>
+ <div class="no-games" id="empty">No games have been published yet.</div>
 
 </section>
 </main>
 
-<!-- FOOTER -->
 <footer class="footer-main">
  <div class="wrap">
 
@@ -237,17 +137,15 @@
     <a href="responsible-gaming.html">Responsible Gaming</a>
    </div>
 
-<div class="footer-column" style="grid-column:1/-1" id="categories">
-  <h3>CATEGORIES</h3>
-  <div class="footer-categories">
-    <a href="category.html?cat=200-free-spin">200 Free Spin Cash Game</a>
-    <a href="category.html?cat=500-free-spin">500 Free Spin Cash Game</a>
-    <a href="category.html?cat=1000-free-spin">1000 Free Spin Cash Game</a>
-    <a href="category.html?cat=yono">Yono Game</a>
-    <a href="category.html?cat=diwa">Diwa Game</a>
-    <a href="category.html?cat=teen-patti">Teen Patti</a>
-  </div>
-</div>
+   <div class="footer-column" style="grid-column:1/-1" id="categories">
+    <h3>CATEGORIES</h3>
+    <div class="footer-categories">
+     <a href="category.html?cat=yono">Yono Game</a>
+     <a href="category.html?cat=diwa">Diwa Game</a>
+     <a href="category.html?cat=rummy">Rummy Games</a>
+     <a href="category.html?cat=teen-patti">Teen Patti</a>
+    </div>
+   </div>
 
    <div class="footer-column" style="grid-column:1/-1" id="trending">
     <h3>TRENDING GAME LISTS</h3>
@@ -259,12 +157,10 @@
   </div>
 
   <div class="footer-disclaimer">
-   🛡️ YonoDiwa Games is an independent third-party information website.
+   YonoDiwa Games is an independent third-party information website.
    We do not develop, publish or operate the games listed here.
-   Game availability, offers and terms may change. Always verify
-   information with the official provider and follow the laws applicable
-   in your location. Real-money gaming may be restricted or prohibited
-   in some locations. Check applicable age and legal requirements.
+   Always verify information with the official provider and follow
+   applicable laws.
   </div>
 
   <div class="footer-bottom">
@@ -275,22 +171,143 @@
 </footer>
 
 <script>
-const search = document.getElementById('search');
-const cards = document.querySelectorAll('.game-card');
-const empty = document.getElementById('empty');
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+const loading = document.getElementById("loading");
+const empty = document.getElementById("empty");
 
-search.addEventListener('input', function(){
- const query = this.value.toLowerCase().trim();
- let count = 0;
+let allGames = [];
 
- cards.forEach(card => {
-  const match = card.dataset.search.toLowerCase().includes(query);
-  card.style.display = match ? '' : 'none';
-  if(match) count++;
+function safeText(value) {
+ return String(value ?? "");
+}
+
+function createCard(game) {
+ const card = document.createElement("article");
+ card.className = "game-card";
+
+ const logoBox = document.createElement("div");
+ logoBox.className = "game-logo";
+
+ if (game.logo_url) {
+  const img = document.createElement("img");
+  img.src = game.logo_url;
+  img.alt = safeText(game.name) + " logo";
+  img.loading = "lazy";
+  img.onerror = () => {
+   logoBox.innerHTML = '<span class="logo-placeholder">Game Logo</span>';
+  };
+  logoBox.appendChild(img);
+ } else {
+  logoBox.innerHTML = '<span class="logo-placeholder">Game Logo</span>';
+ }
+
+ const title = document.createElement("h3");
+ title.textContent = safeText(game.name);
+
+ const bonusBox = document.createElement("div");
+ bonusBox.className = "bonus-box";
+
+ const bonusLabel = document.createElement("span");
+ bonusLabel.className = "bonus-label";
+ bonusLabel.textContent = "Signup Bonus";
+
+ const bonusValue = document.createElement("div");
+ bonusValue.className = "bonus-value";
+ bonusValue.textContent = safeText(game.signup_bonus);
+
+ bonusBox.append(bonusLabel, bonusValue);
+
+ const withdrawal = document.createElement("div");
+ withdrawal.className = "withdrawal";
+ withdrawal.append("Min. withdrawal ");
+
+ const withdrawalValue = document.createElement("strong");
+ withdrawalValue.textContent = safeText(game.min_withdrawal);
+ withdrawal.appendChild(withdrawalValue);
+
+ const download = document.createElement("a");
+ download.className = "download-btn";
+ download.textContent = "⬇ Download Now";
+
+ if (game.download_url) {
+  download.href = game.download_url;
+  download.target = "_blank";
+  download.rel = "noopener noreferrer";
+ } else {
+  download.href = "#";
+  download.classList.add("disabled");
+  download.setAttribute("aria-disabled", "true");
+ }
+
+ const details = document.createElement("a");
+ details.className = "game-details";
+ details.href = "games/" + encodeURIComponent(game.slug) + "/";
+ details.textContent = "View Details →";
+
+ card.append(logoBox, title, bonusBox, withdrawal, download, details);
+
+ card.dataset.search = [
+  game.name,
+  game.category_slug,
+  game.short_description
+ ].join(" ").toLowerCase();
+
+ return card;
+}
+
+function renderGames(list) {
+ grid.innerHTML = "";
+
+ list.forEach(game => {
+  grid.appendChild(createCard(game));
  });
 
- empty.style.display = count ? 'none' : 'block';
+ empty.style.display = list.length ? "none" : "block";
+}
+
+async function loadGames() {
+ try {
+  const response = await fetch("/api/games", {
+   method: "GET",
+   cache: "no-store"
+  });
+
+  if (!response.ok) {
+   throw new Error("Could not load games");
+  }
+
+  const data = await response.json();
+  allGames = Array.isArray(data.games) ? data.games : [];
+
+  renderGames(allGames);
+
+ } catch (error) {
+  console.error(error);
+  empty.textContent = "Games could not be loaded. Please try again later.";
+  empty.style.display = "block";
+ } finally {
+  loading.style.display = "none";
+ }
+}
+
+search.addEventListener("input", function() {
+ const query = this.value.toLowerCase().trim();
+
+ const filtered = allGames.filter(game => {
+  const text = [
+   game.name,
+   game.category_slug,
+   game.short_description
+  ].join(" ").toLowerCase();
+
+  return text.includes(query);
+ });
+
+ renderGames(filtered);
 });
+
+loadGames();
 </script>
 
 </body>
