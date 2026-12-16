@@ -268,6 +268,29 @@ header .brand{
  .footer-columns{gap:22px 18px}
  .footer-column a{font-size:14px}
 }
+
+/* Only used by the footer information pages */
+.info-page{
+ background:#fff;
+ color:#33434a;
+ max-width:900px;
+ margin:35px auto;
+ padding:28px;
+ border:1px solid #e5ebed;
+ border-radius:18px;
+ line-height:1.8;
+}
+.info-page h1,.info-page h2{color:#075b47}
+.info-page h1{font-size:2rem;margin-top:0}
+.info-page h2{font-size:1.2rem;margin-top:24px}
+.info-page p,.info-page li{font-size:16px}
+.info-page .back-home{display:inline-block;margin-top:20px;color:#087b69;font-weight:700}
+.blog-article{padding:14px 0;border-bottom:1px solid #e5ebed}
+.blog-article h2{margin:0 0 5px}
+@media(max-width:600px){
+ .info-page{margin:20px 12px;padding:20px}
+ .info-page h1{font-size:1.65rem}
+}
 </style>
 </head>
 
@@ -291,7 +314,7 @@ header .brand{
  </div>
 </header>
 
-<main>
+<main id="main-content">
 <section class="home-section wrap" id="games">
 
  <div class="home-heading">
@@ -338,8 +361,8 @@ header .brand{
     <a href="#games">All Games</a>
     <a href="#categories">All Categories</a>
     <a href="#games">Game Lists</a>
-    <a href="#trending">Blog</a>
-    <a href="faq.html">FAQ</a>
+    <a href="index.html?page=blog">Blog</a>
+    <a href="index.html?page=faq">FAQ</a>
     <a href="#search">Search</a>
    </div>
 
@@ -348,10 +371,10 @@ header .brand{
     <a href="about.html">About Us</a>
     <a href="contact.html">Contact</a>
     <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms and Conditions</a>
-    <a href="disclaimer.html">Disclaimer</a>
-    <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
-    <a href="responsible-gaming.html">Responsible Gaming</a>
+    <a href="index.html?page=terms">Terms and Conditions</a>
+    <a href="index.html?page=disclaimer">Disclaimer</a>
+    <a href="index.html?page=affiliate-disclosure">Affiliate Disclosure</a>
+    <a href="index.html?page=responsible-gaming">Responsible Gaming</a>
    </div>
 
    <div class="footer-column" style="grid-column:1/-1" id="categories">
@@ -369,8 +392,6 @@ header .brand{
    <div class="footer-column" style="grid-column:1/-1" id="trending">
     <h3>TRENDING GAME LISTS</h3>
     <a href="#games">Latest Game Apps</a>
-    <a href="#games">New Yono Games</a>
-    <a href="#games">Rummy Games</a>
    </div>
 
   </div>
@@ -519,23 +540,162 @@ async function loadGames() {
  }
 }
 
-search.addEventListener("input", function() {
- const query = this.value.toLowerCase().trim();
+if (search) {
+ search.addEventListener("input", function() {
+  const query = this.value.toLowerCase().trim();
 
- const filtered = allGames.filter(game => {
-  const text = [
-   game.name,
-   game.category_slug,
-   game.short_description
-  ].join(" ").toLowerCase();
+  const filtered = allGames.filter(game => {
+   const text = [
+    game.name,
+    game.category_slug,
+    game.short_description
+   ].join(" ").toLowerCase();
 
-  return text.includes(query);
+   return text.includes(query);
+  });
+
+  renderGames(filtered);
  });
+}
 
- renderGames(filtered);
-});
+/* FOOTER INFORMATION PAGES ONLY */
+const infoPages = {
+ faq: {
+  title: "Frequently Asked Questions",
+  body: `
+   <h2>What is YonoDiwa Games?</h2>
+   <p>YonoDiwa Games is an independent information directory that shares general guides and information about gaming applications.</p>
+   <h2>Are game bonuses and withdrawal details guaranteed?</h2>
+   <p>No. Offers, eligibility, bonus amounts and withdrawal rules can change. Always confirm the latest details and conditions with the official provider.</p>
+   <h2>Does this website operate the listed games?</h2>
+   <p>No. We do not develop, publish or operate the games listed on this website.</p>
+   <h2>Where do download buttons lead?</h2>
+   <p>Download links may lead to external websites or app providers. Check the source and terms before installing an application.</p>
+   <h2>How can I contact the website?</h2>
+   <p>Please use the Contact page to send us your question or report incorrect information.</p>`
+ },
+ terms: {
+  title: "Terms and Conditions",
+  body: `
+   <h2>Use of this website</h2>
+   <p>By using YonoDiwa Games, you agree to use the website lawfully and responsibly. The content is provided for general information only.</p>
+   <h2>Information and offers</h2>
+   <p>Game details, bonuses, promotions, eligibility and withdrawal conditions may change. We do not guarantee the accuracy or availability of third-party offers. Check the official provider's current terms before acting.</p>
+   <h2>Third-party services</h2>
+   <p>This website may link to external apps and websites. We do not own, control or operate those services and are not responsible for their content, policies, transactions or availability.</p>
+   <h2>User responsibility</h2>
+   <p>You are responsible for checking the laws and age requirements that apply in your location. Do not use services that are prohibited where you live.</p>
+   <h2>Trademarks</h2>
+   <p>Third-party names and logos belong to their respective owners and are used for identification and informational purposes.</p>
+   <h2>Changes</h2>
+   <p>We may update these terms when needed. Continued use of the website after an update means you accept the revised terms.</p>`
+ },
+ "affiliate-disclosure": {
+  title: "Affiliate Disclosure",
+  body: `
+   <h2>Affiliate links</h2>
+   <p>Some links on YonoDiwa Games may be referral or affiliate links. If you use such a link and complete an eligible action, we may receive a commission or other benefit at no additional cost to you.</p>
+   <h2>Our information</h2>
+   <p>An affiliate link does not mean that we guarantee, own or operate the linked app or service. Please review the provider's official terms and make your own informed decision.</p>
+   <h2>Third-party responsibility</h2>
+   <p>Registrations, deposits, withdrawals, rewards and support requests are handled by the relevant third-party provider. We do not control those services.</p>`
+ },
+ "responsible-gaming": {
+  title: "Responsible Gaming",
+  body: `
+   <h2>Keep gaming in balance</h2>
+   <p>Gaming should remain entertainment and should not affect your health, relationships, work, education or financial responsibilities.</p>
+   <h2>Helpful reminders</h2>
+   <ul>
+    <li>Only use services that are legal in your location and meet their age requirements.</li>
+    <li>Set time and spending limits before you start.</li>
+    <li>Never spend money needed for essentials or borrow money to play.</li>
+    <li>Do not chase losses. Take breaks and stop if gaming causes stress.</li>
+    <li>Read all rules, fees and withdrawal conditions before using an app.</li>
+   </ul>
+   <h2>Get support</h2>
+   <p>If gaming becomes difficult to control, stop and speak with someone you trust or seek qualified local support. YonoDiwa Games does not encourage excessive or risky play.</p>`
+ },
+ disclaimer: {
+  title: "Disclaimer",
+  body: `
+   <p>YonoDiwa Games is an independent third-party information website. We do not develop, publish, own or operate the games and applications mentioned here.</p>
+   <p>Names, logos and trademarks belong to their respective owners and are shown for identification. Information may change or may differ depending on the provider, account or location.</p>
+   <p>We do not guarantee bonuses, rewards, winnings, deposits, withdrawals or third-party services. Always verify details with the official provider and follow the laws applicable in your location.</p>
+   <p>External links are provided for convenience. We are not responsible for third-party content, transactions, privacy practices or services.</p>`
+ }
+};
 
-loadGames();
+function showInfoPage(pageKey) {
+ const page = infoPages[pageKey];
+ if (!page) return false;
+
+ const main = document.getElementById("main-content");
+ document.title = page.title + " | YonoDiwa Games";
+ main.innerHTML = `
+  <section class="info-page">
+   <h1>${page.title}</h1>
+   ${page.body}
+   <a class="back-home" href="index.html">← Back to Home</a>
+  </section>`;
+ return true;
+}
+
+async function showBlogPage() {
+ const main = document.getElementById("main-content");
+ document.title = "Blog | YonoDiwa Games";
+ main.innerHTML = `
+  <section class="info-page">
+   <h1>Blog – Latest Game Guides</h1>
+   <p>Read the latest game information and guides published on YonoDiwa Games.</p>
+   <div id="blog-articles">Loading articles...</div>
+   <a class="back-home" href="index.html">← Back to Home</a>
+  </section>`;
+
+ try {
+  const response = await fetch("/api/games", {cache:"no-store"});
+  if (!response.ok) throw new Error("Could not load articles");
+  const data = await response.json();
+  const games = Array.isArray(data.games) ? data.games : [];
+  const list = document.getElementById("blog-articles");
+
+  if (!games.length) {
+   list.textContent = "No published articles are available yet.";
+   return;
+  }
+
+  list.innerHTML = "";
+  games.forEach(game => {
+   const article = document.createElement("article");
+   article.className = "blog-article";
+
+   const heading = document.createElement("h2");
+   heading.textContent = safeText(game.name);
+
+   const description = document.createElement("p");
+   description.textContent = safeText(game.short_description || "Read the game guide and details.");
+
+   const link = document.createElement("a");
+   link.href = "game.html?slug=" + encodeURIComponent(game.slug);
+   link.textContent = "Read Article →";
+
+   article.append(heading, description, link);
+   list.appendChild(article);
+  });
+ } catch (error) {
+  document.getElementById("blog-articles").textContent = "Articles could not be loaded right now. Please try again later.";
+ }
+}
+
+const requestedPage = new URLSearchParams(window.location.search).get("page");
+
+if (requestedPage === "blog") {
+ showBlogPage();
+} else if (showInfoPage(requestedPage)) {
+ // Show the selected footer information page instead of the homepage.
+} else {
+ loadGames();
+}
 </script>
 
 </body>
