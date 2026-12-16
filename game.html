@@ -29,426 +29,114 @@ header{
   box-shadow:0 2px 12px #00000012;
 }
 
-.brand{
-  display:flex;
-  align-items:center;
-  text-decoration:none;
-}
+.brand{display:flex;align-items:center;text-decoration:none}
 
 .header-logo{
-  width:230px;
-  height:65px;
-  object-fit:contain;
-  display:block;
+  width:230px;height:65px;object-fit:contain;display:block;
 }
 
 .menu{
-  background:#e9f5ef;
-  color:#075d43;
-  padding:10px 15px;
-  border-radius:14px;
-  font-size:23px;
-  border:0;
-  cursor:pointer;
+  background:#e9f5ef;color:#075d43;padding:10px 15px;
+  border-radius:14px;font-size:23px;border:0;cursor:pointer;
 }
 
 .menu-panel{
-  display:none;
-  position:fixed;
-  top:85px;
-  right:15px;
-  z-index:200;
-  background:#fff;
-  padding:18px;
-  border-radius:16px;
-  box-shadow:0 5px 20px #0002;
-  min-width:190px;
+  display:none;position:fixed;top:85px;right:15px;z-index:200;
+  background:#fff;padding:18px;border-radius:16px;
+  box-shadow:0 5px 20px #0002;min-width:190px;
 }
 
-.menu-panel.open{
-  display:grid;
-  gap:14px;
-}
+.menu-panel.open{display:grid;gap:14px}
+.menu-panel a{color:#075d43;text-decoration:none;font-weight:bold;font-size:16px}
 
-.menu-panel a{
-  color:#075d43;
-  text-decoration:none;
-  font-weight:bold;
-  font-size:16px;
-}
-
-main{
-  max-width:850px;
-  margin:25px auto;
-  padding:0 15px;
-}
+main{max-width:850px;margin:25px auto;padding:0 15px}
 
 .card{
-  background:#fff;
-  padding:25px;
-  margin-bottom:22px;
-  border-radius:28px;
-  border:1px solid #e8eeeb;
-  box-shadow:0 5px 15px #153d2a0c;
+  background:#fff;padding:25px;margin-bottom:22px;border-radius:28px;
+  border:1px solid #e8eeeb;box-shadow:0 5px 15px #153d2a0c;
 }
 
 .game-top{text-align:center}
+.game-logo{width:135px;height:135px;object-fit:contain;border-radius:22px;margin:5px auto 12px}
 
-.game-logo{
-  width:135px;
-  height:135px;
-  object-fit:contain;
-  border-radius:22px;
-  margin:5px auto 12px;
-}
-
-h1{
-  font-size:28px;
-  line-height:1.3;
-  margin:8px 0 15px;
-  color:#07543e;
-}
-
-h2{
-  font-size:23px;
-  line-height:1.35;
-  margin:0 0 15px;
-  color:#123d30;
-}
-
+h1{font-size:28px;line-height:1.3;margin:8px 0 15px;color:#07543e}
+h2{font-size:23px;line-height:1.35;margin:0 0 15px;color:#123d30}
 p{font-size:17px;margin:0 0 16px}
 
 .download{
-  display:block;
-  text-align:center;
-  background:#e51c35;
-  color:white;
-  text-decoration:none;
-  padding:14px;
-  border-radius:40px;
-  font-weight:bold;
-  font-size:18px;
-  margin:18px 0 5px;
+  display:block;text-align:center;background:#e51c35;color:white;
+  text-decoration:none;padding:14px;border-radius:40px;font-weight:bold;
+  font-size:18px;margin:18px 0 5px;
 }
 
-.info-row{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  justify-content:center;
-  margin:18px 0;
-}
-
-.info{
-  flex:1;
-  min-width:125px;
-  padding:10px 12px;
-  border-radius:13px;
-  font-size:14px;
-  font-weight:600;
-}
-
-.bonus{
-  color:#087044;
-  background:#e5f7ed;
-  border:1px solid #bce8ce;
-}
-
-.withdraw{
-  color:#1556a0;
-  background:#eaf3ff;
-  border:1px solid #c8dcfa;
-}
-
-.info strong{
-  display:block;
-  font-size:19px;
-}
+.info-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.info{flex:1;min-width:125px;padding:10px 12px;border-radius:13px;font-size:14px;font-weight:600}
+.bonus{color:#087044;background:#e5f7ed;border:1px solid #bce8ce}
+.withdraw{color:#1556a0;background:#eaf3ff;border:1px solid #c8dcfa}
+.info strong{display:block;font-size:19px}
 
 /* Article design */
-.article-content{
-  white-space:normal;
-  overflow-wrap:anywhere;
-  font-size:17px;
-}
-
-.article-content h2{
-  font-size:24px;
-  margin:28px 0 13px;
-  color:#075d43;
-}
-
-.article-content h3{
-  font-size:20px;
-  margin:24px 0 10px;
-  color:#164b38;
-}
-
-.article-content p{
-  font-size:17px;
-  line-height:1.85;
-  margin:0 0 19px;
-}
-
-.article-content ul,
-.article-content ol{
-  padding-left:25px;
-  margin:10px 0 22px;
-  font-size:17px;
-}
-
+.article-content{white-space:normal;overflow-wrap:anywhere;font-size:17px}
+.article-content h2{font-size:24px;margin:28px 0 13px;color:#075d43}
+.article-content h3{font-size:20px;margin:24px 0 10px;color:#164b38}
+.article-content p{font-size:17px;line-height:1.85;margin:0 0 19px}
+.article-content ul,.article-content ol{padding-left:25px;margin:10px 0 22px;font-size:17px}
 .article-content li{margin-bottom:9px}
-
-.article-content img{
-  display:block;
-  max-width:100%;
-  height:auto;
-  margin:20px auto;
-  border-radius:16px;
-}
-
-.article-content a{
-  color:#08734f;
-  font-weight:600;
-  overflow-wrap:anywhere;
-}
-
-.article-content blockquote{
-  margin:18px 0;
-  padding:15px 18px;
-  border-left:4px solid #07845b;
-  background:#eff8f3;
-  border-radius:8px;
-}
+.article-content img{display:block;max-width:100%;height:auto;margin:20px auto;border-radius:16px}
+.article-content a{color:#08734f;font-weight:600;overflow-wrap:anywhere}
+.article-content blockquote{margin:18px 0;padding:15px 18px;border-left:4px solid #07845b;background:#eff8f3;border-radius:8px}
 
 /* Tags */
-.tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-}
-
-.tag{
-  background:#f0f5f2;
-  border:1px solid #dce6e0;
-  color:#52635a;
-  padding:7px 13px;
-  border-radius:12px;
-  font-size:14px;
-}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tag{background:#f0f5f2;border:1px solid #dce6e0;color:#52635a;padding:7px 13px;border-radius:12px;font-size:14px}
 
 /* FAQ */
-.faq-item{
-  border:1px solid #e2eae5;
-  border-radius:17px;
-  margin:12px 0;
-  overflow:hidden;
-  background:#f7faf8;
-}
-
-.faq-item summary{
-  padding:15px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-  color:#173d30;
-}
-
-.faq-answer{
-  padding:0 15px 15px;
-  font-size:16px;
-}
+.faq-item{border:1px solid #e2eae5;border-radius:17px;margin:12px 0;overflow:hidden;background:#f7faf8}
+.faq-item summary{padding:15px;font-size:16px;font-weight:bold;cursor:pointer;color:#173d30}
+.faq-answer{padding:0 15px 15px;font-size:16px}
 
 /* Related games */
-.related-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.related-heading small{
-  display:block;
-  color:#07805a;
-  font-weight:bold;
-  letter-spacing:2px;
-  font-size:13px;
-}
-
-.related-heading a{
-  color:#08734f;
-  font-weight:bold;
-  text-decoration:none;
-}
-
-.related-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:20px;
-}
-
+.related-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.related-heading small{display:block;color:#07805a;font-weight:bold;letter-spacing:2px;font-size:13px}
+.related-heading a{color:#08734f;font-weight:bold;text-decoration:none}
+.related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .related-game{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  min-width:0;
-  padding:11px;
-  border:1px solid #e1eae5;
-  border-radius:17px;
-  background:#fff;
-  box-shadow:0 3px 10px #153d2a0c;
-  text-decoration:none;
-  color:#20372e;
+  display:flex;align-items:center;gap:12px;min-width:0;padding:11px;
+  border:1px solid #e1eae5;border-radius:17px;background:#fff;
+  box-shadow:0 3px 10px #153d2a0c;text-decoration:none;color:#20372e;
 }
-
-.related-game img{
-  width:55px;
-  height:55px;
-  flex-shrink:0;
-  object-fit:contain;
-  border-radius:12px;
-  background:#f1f6f3;
-}
-
-.related-game strong{
-  display:block;
-  font-size:15px;
-  line-height:1.3;
-  overflow-wrap:anywhere;
-}
-
-.related-game span{
-  display:block;
-  color:#08734f;
-  font-size:13px;
-  font-weight:bold;
-  margin-top:4px;
-}
-
-.related-empty{
-  color:#68776f;
-  font-size:15px;
-}
+.related-game img{width:55px;height:55px;flex-shrink:0;object-fit:contain;border-radius:12px;background:#f1f6f3}
+.related-game strong{display:block;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.related-game span{display:block;color:#08734f;font-size:13px;font-weight:bold;margin-top:4px}
+.related-empty{color:#68776f;font-size:15px}
 
 /* Telegram */
 .telegram-section{
-  background:linear-gradient(135deg,#e8f7ff,#f0f9ff);
-  border:1px solid #b9def5;
-  border-radius:22px;
-  padding:25px 18px;
-  margin-bottom:22px;
-  text-align:center;
+  background:linear-gradient(135deg,#e8f7ff,#f0f9ff);border:1px solid #b9def5;
+  border-radius:22px;padding:25px 18px;margin-bottom:22px;text-align:center;
 }
-
-.telegram-section h2{
-  color:#075985;
-  margin-bottom:10px;
-}
-
-.telegram-section p{
-  color:#456477;
-  font-size:16px;
-  margin-bottom:18px;
-}
-
+.telegram-section h2{color:#075985;margin-bottom:10px}
+.telegram-section p{color:#456477;font-size:16px;margin-bottom:18px}
 .telegram-btn{
-  display:block;
-  max-width:350px;
-  margin:auto;
-  padding:14px 18px;
-  border-radius:40px;
-  background:#168bd2;
-  color:white!important;
-  text-decoration:none;
-  font-size:18px;
-  font-weight:bold;
+  display:block;max-width:350px;margin:auto;padding:14px 18px;border-radius:40px;
+  background:#168bd2;color:white!important;text-decoration:none;font-size:18px;font-weight:bold;
 }
 
 /* Notice */
-.notice{
-  background:#fff8df;
-  border:1px solid #f0e2ac;
-  border-radius:18px;
-  padding:17px;
-  color:#62552d;
-  margin-bottom:22px;
-}
+.notice{background:#fff8df;border:1px solid #f0e2ac;border-radius:18px;padding:17px;color:#62552d;margin-bottom:22px}
 
 /* Footer */
-.site-footer{
-  background:#004c36;
-  color:#b9ded0;
-  padding:35px 20px 25px;
-  margin-top:35px;
-}
-
-.footer-inner{
-  max-width:1100px;
-  margin:auto;
-}
-
-.footer-logo{
-  width:260px;
-  max-width:100%;
-  height:75px;
-  object-fit:contain;
-  display:block;
-  margin-bottom:12px;
-  border-radius:10px;
-}
-
-.footer-intro{
-  max-width:650px;
-  line-height:1.8;
-  margin-bottom:30px;
-}
-
-.footer-columns{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:25px;
-}
-
-.footer-title{
-  color:#f0c735;
-  font-size:17px;
-  font-weight:bold;
-  letter-spacing:2px;
-  margin-bottom:15px;
-}
-
-.footer-links{
-  display:grid;
-  gap:10px;
-}
-
-.footer-links a,
-.footer-categories a{
-  color:#b9ded0;
-  text-decoration:none;
-  font-size:15px;
-}
-
-.footer-categories{
-  display:flex;
-  flex-wrap:wrap;
-  gap:14px 22px;
-}
-
-.footer-bottom{
-  border-top:1px solid #ffffff26;
-  margin-top:28px;
-  padding-top:18px;
-  font-size:14px;
-  text-align:center;
-}
-
-.loading{
-  text-align:center;
-  padding:50px 10px;
-}
+.site-footer{background:#004c36;color:#b9ded0;padding:35px 20px 25px;margin-top:35px}
+.footer-inner{max-width:1100px;margin:auto}
+.footer-logo{width:260px;max-width:100%;height:75px;object-fit:contain;display:block;margin-bottom:12px;border-radius:10px}
+.footer-intro{max-width:650px;line-height:1.8;margin-bottom:30px}
+.footer-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.footer-title{color:#f0c735;font-size:17px;font-weight:bold;letter-spacing:2px;margin-bottom:15px}
+.footer-links{display:grid;gap:10px}
+.footer-links a,.footer-categories a{color:#b9ded0;text-decoration:none;font-size:15px}
+.footer-categories{display:flex;flex-wrap:wrap;gap:14px 22px}
+.footer-bottom{border-top:1px solid #ffffff26;margin-top:28px;padding-top:18px;font-size:14px;text-align:center}
+.loading{text-align:center;padding:50px 10px}
 
 @media(max-width:480px){
   main{margin:15px auto}
@@ -456,12 +144,7 @@ p{font-size:17px;margin:0 0 16px}
   h1{font-size:25px}
   h2{font-size:21px}
   p{font-size:16px}
-
-  .header-logo{
-    width:185px;
-    height:55px;
-  }
-
+  .header-logo{width:185px;height:55px}
   .related-grid{gap:9px}
   .related-game{padding:8px;gap:8px}
   .related-game img{width:45px;height:45px}
@@ -474,17 +157,11 @@ p{font-size:17px;margin:0 0 16px}
 </head>
 
 <body>
-
 <header>
   <a class="brand" href="/">
-    <img
-      class="header-logo"
-      src="/a_clean_vector_style_app_game_logo_on_a_dark_green.png"
-      alt="YonoDiwa Games">
+    <img class="header-logo" src="/a_clean_vector_style_app_game_logo_on_a_dark_green.png" alt="YonoDiwa Games">
   </a>
-
-  <button class="menu" id="menuBtn" type="button"
-  aria-label="Open menu" aria-expanded="false">☰</button>
+  <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
 </header>
 
 <nav class="menu-panel" id="menuPanel">
@@ -500,27 +177,23 @@ p{font-size:17px;margin:0 0 16px}
 
 <footer class="site-footer">
   <div class="footer-inner">
-
-    <img
-      class="footer-logo"
-      src="/a_clean_vector_style_app_game_logo_on_a_dark_green.png"
-      alt="YonoDiwa Games">
+    <img class="footer-logo" src="/a_clean_vector_style_app_game_logo_on_a_dark_green.png" alt="YonoDiwa Games">
 
     <p class="footer-intro">
       YonoDiwa Games is an independent information directory.
       Explore game app guides, discover different categories and
       find useful information about gaming applications in one place.
     </p>
-        <div class="footer-columns">
 
+    <div class="footer-columns">
       <div>
         <div class="footer-title">EXPLORE</div>
         <div class="footer-links">
           <a href="/">All Games</a>
           <a href="/#categories">All Categories</a>
           <a href="/#games">Game Lists</a>
-          <a href="/index.html?page=blog">Blog</a>
-          <a href="/index.html?page=faq">FAQ</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/faq.html">FAQ</a>
           <a href="/#search">Search</a>
         </div>
       </div>
@@ -531,13 +204,12 @@ p{font-size:17px;margin:0 0 16px}
           <a href="/about.html">About Us</a>
           <a href="/contact.html">Contact</a>
           <a href="/privacy.html">Privacy Policy</a>
-          <a href="/index.html?page=terms">Terms and Conditions</a>
-          <a href="/index.html?page=disclaimer">Disclaimer</a>
-          <a href="/index.html?page=affiliate-disclosure">Affiliate Disclosure</a>
-          <a href="/index.html?page=responsible-gaming">Responsible Gaming</a>
+          <a href="/terms.html">Terms and Conditions</a>
+          <a href="/disclaimer.html">Disclaimer</a>
+          <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
+          <a href="/responsible-gaming.html">Responsible Gaming</a>
         </div>
       </div>
-
     </div>
 
     <div style="margin-top:35px">
@@ -555,7 +227,6 @@ p{font-size:17px;margin:0 0 16px}
     <div class="footer-bottom">
       © 2026 YonoDiwa Games. All Rights Reserved.
     </div>
-
   </div>
 </footer>
 
@@ -569,8 +240,7 @@ menuBtn.addEventListener('click',function(){
 });
 
 document.addEventListener('click',function(event){
-  if(!menuBtn.contains(event.target) &&
-     !menuPanel.contains(event.target)){
+  if(!menuBtn.contains(event.target) && !menuPanel.contains(event.target)){
     menuPanel.classList.remove('open');
     menuBtn.setAttribute('aria-expanded','false');
   }
@@ -578,9 +248,332 @@ document.addEventListener('click',function(event){
 
 function esc(value){
   return String(value ?? '').replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;',
-    '"':'&quot;',"'":'&#39;'
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   })[c]);
 }
 
-function safeUrl(value
+function safeUrl(value){
+  try{
+    const u=new URL(value,location.origin);
+    return ['http:','https:'].includes(u.protocol)?u.href:'#';
+  }catch(e){return '#'}
+}
+
+/* Remove duplicate FAQ section from article text */
+function removeDuplicateFaq(text){
+  const lines=String(text || '').split(/\r?\n/);
+  const kept=[];
+
+  for(const line of lines){
+    const t=line.trim();
+    if(
+      /^(frequently asked questions|common questions|faqs|faq)\s*[:：]?$/i.test(t) ||
+      /^Q\s*\d+\s*[.:：]/i.test(t) ||
+      /^Question\s*\d+\s*[.:：]/i.test(t)
+    ){
+      break;
+    }
+    kept.push(line);
+  }
+  return kept.join('\n').trim();
+}
+
+/* Article formatter */
+function formatArticle(text){
+  let source=removeDuplicateFaq(text || 'Game information will be updated soon.');
+  const lines=source.split(/\r?\n/);
+  let output='';
+  let paragraph=[];
+  let listType='';
+  let listItems=[];
+
+  function flushParagraph(){
+    if(!paragraph.length)return;
+    const content=paragraph.map(x=>esc(x)).join('<br>');
+    output+='<p>'+content+'</p>';
+    paragraph=[];
+  }
+
+  function flushList(){
+    if(!listItems.length)return;
+    const tag=listType==='ol'?'ol':'ul';
+    output+='<'+tag+'>'+listItems.map(x=>'<li>'+esc(x)+'</li>').join('')+'</'+tag+'>';
+    listItems=[];
+    listType='';
+  }
+
+  function flushAll(){flushParagraph();flushList()}
+
+  for(let i=0;i<lines.length;i++){
+    const raw=lines[i].trim();
+
+    if(!raw){flushAll();continue}
+
+    if(/^#{1,3}\s+/.test(raw)){
+      flushAll();
+      const level=raw.match(/^#+/)[0].length;
+      const tag=level===1?'h2':'h3';
+      output+='<'+tag+'>'+esc(raw.replace(/^#{1,3}\s+/,''))+'</'+tag+'>';
+      continue;
+    }
+
+    const mdImage=raw.match(/^!\[(.*?)\]\((https?:\/\/[^)]+)\)$/i);
+    if(mdImage){
+      flushAll();
+      output+='<img src="'+esc(safeUrl(mdImage[2]))+'" alt="'+esc(mdImage[1])+'" loading="lazy">';
+      continue;
+    }
+
+    if(/^https?:\/\/\S+\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(raw)){
+      flushAll();
+      output+='<img src="'+esc(safeUrl(raw))+'" alt="Game image" loading="lazy">';
+      continue;
+    }
+
+    if(/^[-*•]\s+/.test(raw)){
+      flushParagraph();
+      if(listType!=='ul'){flushList();listType='ul'}
+      listItems.push(raw.replace(/^[-*•]\s+/,''));
+      continue;
+    }
+
+    if(/^\d+[.)]\s+/.test(raw)){
+      flushParagraph();
+      if(listType!=='ol'){flushList();listType='ol'}
+      listItems.push(raw.replace(/^\d+[.)]\s+/,''));
+      continue;
+    }
+
+    flushList();
+
+    const isHeading=
+      raw.length<=75 &&
+      !/[.!?।]$/.test(raw) &&
+      !/^(https?:\/\/)/i.test(raw) &&
+      (i===0 || !paragraph.length);
+
+    if(isHeading && raw.length>2){
+      flushParagraph();
+      output+='<h3>'+esc(raw.replace(/^__|__$/g,''))+'</h3>';
+      continue;
+    }
+
+    paragraph.push(raw);
+  }
+
+  flushAll();
+
+  output=output
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>');
+
+  return output;
+}
+
+/* Random related games */
+function shuffleArray(array){
+  const result=[...array];
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
+
+async function loadRelatedGames(currentSlug){
+  const box=document.getElementById('relatedGames');
+
+  try{
+    const response=await fetch('/api/games');
+    if(!response.ok)throw new Error('Could not load games');
+
+    const data=await response.json();
+    const games=Array.isArray(data)?data:(data.games || []);
+
+    const others=games.filter(g=>
+      g && g.name && g.slug &&
+      g.slug!==currentSlug &&
+      (g.status===undefined || String(g.status).toLowerCase()==='published')
+    );
+
+    const selected=shuffleArray(others).slice(0,10);
+
+    if(!selected.length){
+      box.innerHTML='<p class="related-empty">More games will appear here as they are published.</p>';
+      return;
+    }
+
+    box.innerHTML=selected.map(game=>{
+      const logo=safeUrl(game.logo_url || game.image);
+      const bonus=game.signup_bonus || 'Check in app';
+
+      return `
+        <a class="related-game" href="/game.html?slug=${encodeURIComponent(game.slug)}">
+          ${logo!=='#'?`<img src="${esc(logo)}" alt="${esc(game.name)}" loading="lazy">`:''}
+          <div>
+            <strong>${esc(game.name)}</strong>
+            <span>Bonus: ${esc(bonus)}</span>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }catch(error){
+    box.innerHTML='<p class="related-empty">Related games will appear here soon.</p>';
+  }
+}
+
+async function loadArticle(){
+  const page=document.getElementById('page');
+  const slug=new URLSearchParams(location.search).get('slug');
+
+  if(!slug){
+    page.innerHTML='<div class="card">Game not found. Please open this page from the Games section.</div>';
+    return;
+  }
+
+  try{
+    const response=await fetch('/api/games?slug='+encodeURIComponent(slug));
+    if(!response.ok)throw new Error('Game not found');
+
+    const data=await response.json();
+    const game=data.game || data.games?.[0] || data;
+
+    if(!game || !game.name)throw new Error('Game not found');
+
+    const name=esc(game.name);
+    const logo=safeUrl(game.logo_url || game.image);
+    const download=safeUrl(game.download_url);
+    const description=game.short_description || '';
+    const article=game.full_description || '';
+
+    const tags=[
+      game.name,
+      game.name+' APK',
+      game.name+' Download',
+      game.name+' App',
+      game.name+' Login',
+      game.name+' Signup Bonus',
+      game.name+' Withdrawal'
+    ];
+
+    page.innerHTML=`
+      <section class="card game-top">
+        ${logo!=='#'?`<img class="game-logo" src="${esc(logo)}" alt="${name} Logo">`:''}
+        <h1>${name} – Game Details</h1>
+        <div class="info-row">
+          <div class="info bonus">
+            Signup Bonus
+            <strong>${esc(game.signup_bonus || 'Check in app')}</strong>
+          </div>
+          <div class="info withdraw">
+            Min. Withdrawal
+            <strong>${esc(game.min_withdrawal || 'Check in app')}</strong>
+          </div>
+        </div>
+        ${download!=='#'?`<a class="download" href="${esc(download)}" target="_blank" rel="nofollow noopener">⬇ Download Now</a>`:''}
+      </section>
+
+      <section class="card">
+        <h2>Description</h2>
+        <p>${esc(description || 'Read the complete information about '+game.name+'.')}</p>
+      </section>
+
+      <section class="card">
+        <h2>About ${name}</h2>
+        <div class="article-content">${formatArticle(article)}</div>
+      </section>
+
+      <section class="card">
+        <h2>How to Download & Install ${name}</h2>
+        <ol>
+          <li>Read the app information and check the download source.</li>
+          <li>Download the file only if you trust its source.</li>
+          <li>Review the permissions before installing.</li>
+          <li>Check the app's terms and local rules before using it.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item">
+          <summary>What is ${name}?</summary>
+          <div class="faq-answer">Read the description and full information above to learn about this app.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is a signup bonus available?</summary>
+          <div class="faq-answer">Check the current offer and its conditions inside the app. Offers may change.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What is the minimum withdrawal?</summary>
+          <div class="faq-answer">Check the latest withdrawal rules and eligibility conditions in the app.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Where can I find the download?</summary>
+          <div class="faq-answer">Use the Download Now button above, after checking that the source is trusted.</div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Related Tags</h2>
+        <div class="tags">
+          ${tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="related-heading">
+          <div>
+            <small>SIMILAR APPS</small>
+            <h2 style="margin:3px 0 0">Related Games</h2>
+          </div>
+          <a href="/#games">View all games →</a>
+        </div>
+        <div class="related-grid" id="relatedGames">
+          <p class="related-empty">Loading related games...</p>
+        </div>
+      </section>
+
+      <section class="notice">
+        <strong>Play responsibly.</strong>
+        Check the app's terms, safety, age requirements and local laws before using any real-money features.
+      </section>
+
+      <section class="telegram-section">
+        <h2>📢 Join Our Telegram Channel</h2>
+        <p>
+          Join YonoDiwa Games on Telegram to get the latest
+          game updates, new app information and announcements.
+        </p>
+        <a class="telegram-btn"
+           href="https://t.me/+B3tzipSXzJxkY2Y1"
+           target="_blank"
+           rel="noopener noreferrer">
+          ✈ Join Telegram Channel
+        </a>
+      </section>
+    `;
+
+    document.title=game.name+' – Details | YonoDiwaGamess';
+    loadRelatedGames(game.slug);
+
+  }catch(error){
+    console.error("Article loading error:", error);
+    page.innerHTML=`
+      <section class="card">
+        <h2>Article not available</h2>
+        <p>
+          This game article could not be loaded.
+          Please check whether the game is published
+          in the Admin Panel.
+        </p>
+        <a href="/">Go to Home</a>
+      </section>
+    `;
+  }
+}
+
+loadArticle();
+</script>
+
+</body>
+</html>
