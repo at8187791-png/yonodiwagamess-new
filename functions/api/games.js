@@ -71,15 +71,28 @@ export async function onRequest(context) {
 
       const result = await db.prepare(`
         INSERT INTO games
-        (name, slug, category_slug, logo_url, signup_bonus,
-         min_withdrawal, download_url, short_description,
-         full_description, status)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        (
+          name,
+          slug,
+          category_slug,
+          logo_url,
+          screenshot1_url,
+          screenshot2_url,
+          signup_bonus,
+          min_withdrawal,
+          download_url,
+          short_description,
+          full_description,
+          status
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).bind(
         data.name,
         data.slug,
         data.category_slug || "",
         data.logo_url || "",
+        data.screenshot1_url || "",
+        data.screenshot2_url || "",
         data.signup_bonus || "",
         data.min_withdrawal || "",
         data.download_url || "",
@@ -109,6 +122,8 @@ export async function onRequest(context) {
           slug = ?,
           category_slug = ?,
           logo_url = ?,
+          screenshot1_url = ?,
+          screenshot2_url = ?,
           signup_bonus = ?,
           min_withdrawal = ?,
           download_url = ?,
@@ -122,6 +137,8 @@ export async function onRequest(context) {
         data.slug,
         data.category_slug || "",
         data.logo_url || "",
+        data.screenshot1_url || "",
+        data.screenshot2_url || "",
         data.signup_bonus || "",
         data.min_withdrawal || "",
         data.download_url || "",
@@ -131,7 +148,10 @@ export async function onRequest(context) {
         data.id
       ).run();
 
-      return json({ success: true, message: "Game updated successfully." });
+      return json({
+        success: true,
+        message: "Game updated successfully."
+      });
     }
 
     // ADMIN: Delete a game
