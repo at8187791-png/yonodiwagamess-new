@@ -75,6 +75,26 @@ p{font-size:17px;margin:0 0 16px}
 .withdraw{color:#1556a0;background:#eaf3ff;border:1px solid #c8dcfa}
 .info strong{display:block;font-size:19px}
 
+
+/* Small labels inside the game details box */
+.game-labels{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:4px 0 12px}
+.game-labels span{display:inline-block;padding:4px 10px;border-radius:20px;background:#eff8f3;border:1px solid #d5eadf;color:#08734f;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+
+/* Affiliate disclosure below the main download button */
+.affiliate-box{margin:14px 0 0;padding:12px 14px;text-align:left;background:#fffaf0;border:1px solid #f0dfb7;border-radius:14px;color:#66552d;font-size:13px;line-height:1.6}
+.affiliate-box strong{display:block;color:#735516;font-size:14px;margin-bottom:3px}
+.affiliate-box a{color:#08734f;font-weight:700;text-decoration:underline}
+
+/* Recommended game cards */
+.recommended-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.recommended-game{min-width:0;padding:13px;border:1px solid #e1eae5;border-radius:17px;background:#fff;box-shadow:0 3px 10px #153d2a0c;text-align:center}
+.recommended-game img{width:66px;height:66px;object-fit:contain;border-radius:13px;background:#f1f6f3;margin:0 auto 8px;display:block}
+.recommended-game h3{font-size:15px;line-height:1.35;margin:4px 0 9px;color:#20372e;overflow-wrap:anywhere}
+.recommended-meta{font-size:12px;line-height:1.55;color:#52635a;margin:3px 0}
+.recommended-meta b{color:#08734f}
+.recommended-download{display:block;margin-top:10px;padding:8px 10px;border-radius:25px;background:#08734f;color:#fff;text-decoration:none;font-size:13px;font-weight:bold}
+@media(max-width:480px){.recommended-grid{gap:9px}.recommended-game{padding:10px}.recommended-game img{width:55px;height:55px}}
+
 /* Article design */
 .article-content{white-space:normal;overflow-wrap:anywhere;font-size:17px}
 .article-content h2{font-size:24px;margin:28px 0 13px;color:#075d43}
@@ -397,7 +417,7 @@ function formatArticle(text){
   return output;
 }
 
-/* Random related games */
+/* Recommended games: show up to five other published games */
 function shuffleArray(array){
   const result=[...array];
   for(let i=result.length-1;i>0;i--){
@@ -409,6 +429,7 @@ function shuffleArray(array){
 
 async function loadRelatedGames(currentSlug){
   const box=document.getElementById('relatedGames');
+  if(!box)return;
 
   try{
     const response=await fetch('/api/games');
@@ -423,7 +444,7 @@ async function loadRelatedGames(currentSlug){
       (g.status===undefined || String(g.status).toLowerCase()==='published')
     );
 
-    const selected=shuffleArray(others).slice(0,10);
+    const selected=shuffleArray(others).slice(0,5);
 
     if(!selected.length){
       box.innerHTML='<p class="related-empty">More games will appear here as they are published.</p>';
@@ -433,19 +454,24 @@ async function loadRelatedGames(currentSlug){
     box.innerHTML=selected.map(game=>{
       const logo=safeUrl(game.logo_url || game.image);
       const bonus=game.signup_bonus || 'Check in app';
+      const withdrawal=game.min_withdrawal || 'Check in app';
+      const download=safeUrl(game.download_url);
+      const target=download!=='#'?download:'/game.html?slug='+encodeURIComponent(game.slug);
+      const label=download!=='#'?'⬇ Download':'View Details';
 
       return `
-        <a class="related-game" href="/game.html?slug=${encodeURIComponent(game.slug)}">
-          ${logo!=='#'?`<img src="${esc(logo)}" alt="${esc(game.name)}" loading="lazy">`:''}
-          <div>
-            <strong>${esc(game.name)}</strong>
-            <span>Bonus: ${esc(bonus)}</span>
-          </div>
-        </a>
+        <article class="recommended-game">
+          ${logo!=='#'?`<img src="${esc(logo)}" alt="${esc(game.name)} logo" loading="lazy">`:''}
+          <h3>${esc(game.name)}</h3>
+          <div class="recommended-meta"><b>Signup Bonus:</b> ${esc(bonus)}</div>
+          <div class="recommended-meta"><b>Min. Withdrawal:</b> ${esc(withdrawal)}</div>
+          <a class="recommended-download" href="${esc(target)}" ${download!=='#'?'target="_blank" rel="nofollow noopener"':''}>${label}</a>
+        </article>
       `;
     }).join('');
   }catch(error){
-    box.innerHTML='<p class="related-empty">Related games will appear here soon.</p>';
+    console.error('Recommended games error:',error);
+    box.innerHTML='<p class="related-empty">Recommended games will appear here soon.</p>';
   }
 }
 
@@ -516,10 +542,13 @@ async function loadArticle(){
       game.name+' Signup Bonus',
       game.name+' Withdrawal'
     ];
-
     page.innerHTML=`
       <section class="card game-top">
         ${logo!=='#'?`<img class="game-logo" src="${esc(logo)}" alt="${name} Logo">`:''}
+        <div class="game-labels">
+          <span>${esc(game.family || 'YonoDiwa Games')}</span>
+          <span>App Information</span>
+        </div>
         <h1>${name} – Game Details</h1>
         <div class="info-row">
           <div class="info bonus">
@@ -531,12 +560,30 @@ async function loadArticle(){
             <strong>${esc(game.min_withdrawal || 'Check in app')}</strong>
           </div>
         </div>
-        ${download!=='#'?`<a class="download" href="${esc(download)}" target="_blank" rel="nofollow noopener">⬇ Download Now</a>`:''}
+        ${download!=='#'?`<a class="download" href="${esc(download)}" target="_blank" rel="nofollow noopener">⬇ Download Now</a>`:'<p class="related-empty">Download information is not available yet.</p>'}
+        <div class="affiliate-box">
+          <strong>Affiliate Disclosure</strong>
+          Some links on this page may be affiliate links. If you use them, YonoDiwa Games may receive a commission at no extra cost to you. Offers and availability can change; always check the app's official terms.
+          <br><a href="/index.html?page=affiliate-disclosure">Read full Affiliate Disclosure</a>
+        </div>
       </section>
 
       <section class="card">
         <h2>Description</h2>
         <p>${esc(description || 'Read the complete information about '+game.name+'.')}</p>
+      </section>
+
+      <section class="card">
+        <div class="related-heading">
+          <div>
+            <small>YOU CAN ALSO TRY</small>
+            <h2 style="margin:3px 0 0">Recommended Games</h2>
+          </div>
+          <a href="/#games">View all games →</a>
+        </div>
+        <div class="recommended-grid" id="relatedGames">
+          <p class="related-empty">Loading recommended games...</p>
+        </div>
       </section>
 
       <section class="card">
@@ -583,19 +630,6 @@ async function loadArticle(){
         </div>
       </section>
 
-      <section class="card">
-        <div class="related-heading">
-          <div>
-            <small>SIMILAR APPS</small>
-            <h2 style="margin:3px 0 0">Related Games</h2>
-          </div>
-          <a href="/#games">View all games →</a>
-        </div>
-        <div class="related-grid" id="relatedGames">
-          <p class="related-empty">Loading related games...</p>
-        </div>
-      </section>
-
       <section class="notice">
         <strong>Play responsibly.</strong>
         Check the app's terms, safety, age requirements and local laws before using any real-money features.
@@ -608,7 +642,7 @@ async function loadArticle(){
           game updates, new app information and announcements.
         </p>
         <a class="telegram-btn"
-                   href="https://t.me/+B3tzipSXzJxkY2Y1"
+           href="https://t.me/+B3tzipSXzJxkY2Y1"
            target="_blank"
            rel="noopener noreferrer">
           ✈ Join Telegram Channel
