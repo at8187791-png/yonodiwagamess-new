@@ -86,6 +86,31 @@ p{font-size:17px;margin:0 0 16px}
 .article-content a{color:#08734f;font-weight:600;overflow-wrap:anywhere}
 .article-content blockquote{margin:18px 0;padding:15px 18px;border-left:4px solid #07845b;background:#eff8f3;border-radius:8px}
 
+/* Game screenshots */
+.game-screenshots-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.game-screenshot{
+  width:100%;
+  height:auto;
+  max-height:520px;
+  object-fit:contain;
+  display:block;
+  border-radius:16px;
+  background:#f4f8f6;
+  border:1px solid #e8eeeb;
+}
+@media(max-width:520px){
+  .game-screenshots-grid{
+    grid-template-columns:1fr;
+  }
+  .game-screenshot{
+    max-height:500px;
+  }
+}
+
 /* Tags */
 .tags{display:flex;flex-wrap:wrap;gap:9px}
 .tag{background:#f0f5f2;border:1px solid #dce6e0;color:#52635a;padding:7px 13px;border-radius:12px;font-size:14px}
@@ -253,6 +278,8 @@ function esc(value){
 }
 
 function safeUrl(value){
+  if(!String(value ?? '').trim())return '#';
+
   try{
     const u=new URL(value,location.origin);
     return ['http:','https:'].includes(u.protocol)?u.href:'#';
@@ -422,6 +449,40 @@ async function loadRelatedGames(currentSlug){
   }
 }
 
+/* Render game screenshots */
+function renderGameScreenshots(game){
+  const screenshot1=safeUrl(game.screenshot1_url);
+  const screenshot2=safeUrl(game.screenshot2_url);
+
+  if(screenshot1==='#' && screenshot2==='#'){
+    return '';
+  }
+
+  return `
+    <section class="card">
+      <h2>${esc(game.name)} Screenshots</h2>
+      <div class="game-screenshots-grid">
+        ${screenshot1!=='#'?`
+          <img
+            class="game-screenshot"
+            src="${esc(screenshot1)}"
+            alt="${esc(game.name)} Screenshot 1"
+            loading="lazy"
+          >
+        `:''}
+        ${screenshot2!=='#'?`
+          <img
+            class="game-screenshot"
+            src="${esc(screenshot2)}"
+            alt="${esc(game.name)} Screenshot 2"
+            loading="lazy"
+          >
+        `:''}
+      </div>
+    </section>
+  `;
+}
+
 async function loadArticle(){
   const page=document.getElementById('page');
   const slug=new URLSearchParams(location.search).get('slug');
@@ -482,6 +543,8 @@ async function loadArticle(){
         <h2>About ${name}</h2>
         <div class="article-content">${formatArticle(article)}</div>
       </section>
+
+      ${renderGameScreenshots(game)}
 
       <section class="card">
         <h2>How to Download & Install ${name}</h2>
@@ -545,7 +608,7 @@ async function loadArticle(){
           game updates, new app information and announcements.
         </p>
         <a class="telegram-btn"
-           href="https://t.me/+B3tzipSXzJxkY2Y1"
+                   href="https://t.me/+B3tzipSXzJxkY2Y1"
            target="_blank"
            rel="noopener noreferrer">
           ✈ Join Telegram Channel
