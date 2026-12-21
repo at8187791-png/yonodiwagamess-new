@@ -409,28 +409,55 @@ function updateGameSEO(game){
  setMeta('twitter:title',title);
  setMeta('twitter:description',description);
 
- const schema={
-  "@context":"https://schema.org",
-  "@type":"Article",
-  "headline":name+' Download – App Information & Guide',
-  "description":description,
-  "mainEntityOfPage":{
-   "@type":"WebPage",
-   "@id":canonical
+ const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": title,
+  "description": description,
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": canonical
   },
-  "publisher":{
-   "@type":"Organization",
-   "name":"YonoDiwa Games",
-   "url":"https://yonodiwagamess.com/"
+  "author": {
+    "@type": "Organization",
+    "name": "YonoDiwa Games",
+    "url": "https://yonodiwagamess.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "YonoDiwa Games",
+    "url": "https://yonodiwagamess.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://yonodiwagamess.com/a_clean_vector_style_app_game_logo_on_a_dark_green.png"
+    }
   }
- };
+};
 
- if(image!=='#')schema.image=image;
+if (image !== '#') {
+  schema.image = image;
+}
 
- const schemaElement=document.getElementById('game-schema');
- if(schemaElement){
-  schemaElement.textContent=JSON.stringify(schema);
- }
+if (game.created_at) {
+  const published = new Date(game.created_at);
+  if (!isNaN(published.getTime())) {
+    schema.datePublished = published.toISOString();
+  }
+}
+
+if (game.updated_at || game.created_at) {
+  const modified = new Date(game.updated_at || game.created_at);
+  if (!isNaN(modified.getTime())) {
+    schema.dateModified = modified.toISOString();
+  }
+}
+
+const schemaElement = document.getElementById('game-schema');
+
+if (schemaElement) {
+  schemaElement.textContent = JSON.stringify(schema);
+}
 }
 
 /* Remove duplicate FAQ */
