@@ -9,7 +9,18 @@
 
 <meta name="robots" content="index,follow,max-image-preview:large">
 
-<link rel="canonical" href="https://yonodiwagamess.com/">
+<link rel="canonical" id="page-canonical" href="https://yonodiwagamess.com/">
+
+<script>
+(function () {
+  const slug = new URLSearchParams(window.location.search).get('slug');
+
+  if (slug) {
+    document.getElementById('page-canonical').href =
+      'https://yonodiwagamess.com/game?slug=' + encodeURIComponent(slug);
+  }
+})();
+</script>
 
 <meta name="theme-color" content="#004b36">
 
