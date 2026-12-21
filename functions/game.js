@@ -21,31 +21,52 @@ export async function onRequest(context) {
 
   const slug = url.searchParams.get("slug");
 
+  // /game without slug: return to games homepage
   if (!slug) {
-    return context.next();
+    return Response.redirect(url.origin + "/", 302);
   }
 
   try {
-    // Get published game from D1
+    if (!env.DB) {
+      throw new Error("D1 database binding DB is missing");
+    }
+
     const game = await env.DB.prepare(
       "SELECT * FROM games WHERE slug = ? AND status = 'published'"
     ).bind(slug).first();
 
     if (!game) {
-      return new Response("Game not found", {
-        status: 404,
+      return new Response(
+        "Game not found. Please check the game slug.",
+        {
+          status: 404,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "no-store"
+          }
+        }
+      );
+    }
+
+    // Fetch the existing game page design
+    const assetURL = new URL("/game.html", url.origin);
+
+    const assetRequest = new Request(assetURL.toString(), {
+      method: "GET",
+      headers: request.headers
+    });
+
+    const response = await context.next(assetRequest);
+
+    if (!response.ok) {
+      return new Response("Game page template could not be loaded.", {
+        status: 500,
         headers: {
-          "Content-Type": "text/plain; charset=utf-8"
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store"
         }
       });
     }
-
-    // Load existing game page design
-    const assetURL = new URL("/game.html", url.origin);
-    const assetRequest = new Request(assetURL.toString(), request);
-    const response = await context.next(assetRequest);
-
-    if (!response.ok) return response;
 
     const contentType = response.headers.get("content-type") || "";
 
@@ -63,7 +84,7 @@ export async function onRequest(context) {
     const description = String(
       game.short_description ||
       "Explore " + name +
-      " app information, features, download details and latest updates on YonoDiwa Games."
+      " app information, features and download details on YonoDiwa Games."
     ).replace(/\s+/g, " ").trim().slice(0, 155);
 
     const canonical =
@@ -84,10 +105,10 @@ export async function onRequest(context) {
         '<meta name="' + name +
         '" content="' + escapeHTML(content) + '">';
 
-        const regex = new RegExp(
-  "<meta\\s+[^>]*name=[\"']" + name + "[\"'][^>]*>",
-  "i"
-);
+      const regex = new RegExp(
+        "<meta\\s+[^>]*name=[\"']" + name + "[\"'][^>]*>",
+        "i"
+      );
 
       if (regex.test(html)) {
         html = html.replace(regex, tag);
@@ -103,9 +124,9 @@ export async function onRequest(context) {
         '" content="' + escapeHTML(content) + '">';
 
       const regex = new RegExp(
-  "<meta\\s+[^>]*property=[\"']" + property + "[\"'][^>]*>",
-  "i"
-);
+        "<meta\\s+[^>]*property=[\"']" + property + "[\"'][^>]*>",
+        "i"
+      );
 
       if (regex.test(html)) {
         html = html.replace(regex, tag);
@@ -195,6 +216,7 @@ export async function onRequest(context) {
     }
 
     const headers = new Headers(response.headers);
+
     headers.set("Content-Type", "text/html; charset=utf-8");
     headers.set("Cache-Control", "no-store");
 
@@ -204,10 +226,13 @@ export async function onRequest(context) {
     });
 
   } catch (error) {
+    console.error("Game page error:", error);
+
     return new Response("Game page temporarily unavailable.", {
       status: 500,
       headers: {
-        "Content-Type": "text/plain; charset=utf-8"
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store"
       }
     });
   }
