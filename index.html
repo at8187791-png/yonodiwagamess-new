@@ -528,7 +528,7 @@ function createCard(game) {
 
  const details = document.createElement("a");
  details.className = "game-details";
- details.href = "/game?slug=" + encodeURIComponent(game.slug);
+ details.href = "game.html?slug=" + encodeURIComponent(game.slug);
  details.textContent = "View Details →";
 
  card.append(logoBox, title, infoRow, download, details);
@@ -745,7 +745,7 @@ async function showBlogPage() {
    );
 
    const link = document.createElement("a");
-   link.href = "/game?slug=" + encodeURIComponent(game.slug);
+   link.href = "game.html?slug=" + encodeURIComponent(game.slug);
    link.textContent = "Read Article →";
 
    article.append(heading, description, link);
