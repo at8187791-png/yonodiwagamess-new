@@ -542,7 +542,7 @@ download.setAttribute("aria-label", "Download " + safeText(game.name));
  details.className = "game-details";
  details.href = "game.html?slug=" + encodeURIComponent(game.slug);
  details.textContent = "View Details →";
-
+details.setAttribute("aria-label", "View details for " + safeText(game.name));
  card.append(logoBox, title, infoRow, download, details);
 
  card.dataset.search = [
