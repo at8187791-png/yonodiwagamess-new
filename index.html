@@ -527,7 +527,7 @@ function createCard(game) {
  const download = document.createElement("a");
  download.className = "download-btn";
  download.textContent = "⬇ Download Now";
-
+download.setAttribute("aria-label", "Download " + safeText(game.name));
  if (game.download_url) {
   download.href = game.download_url;
   download.target = "_blank";
