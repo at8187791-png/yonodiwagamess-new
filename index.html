@@ -456,7 +456,13 @@ let allGames = [];
 function safeText(value) {
  return String(value ?? "");
 }
+function optimizeImageUrl(url) {
+  if (!url) return "";
 
+  return String(url)
+    .replace(/\/s\d+(?:-c)?\//, "/w300-h300/")
+    .replace(/=s\d+(?:-c)?(?=$|&)/, "=w300-h300");
+}
 function createCard(game) {
  const card = document.createElement("article");
  card.className = "game-card";
@@ -466,7 +472,7 @@ function createCard(game) {
 
  if (game.logo_url) {
   const img = document.createElement("img");
-  img.src = game.logo_url;
+  img.src = optimizeImageUrl(game.logo_url);
   img.alt = safeText(game.name) + " logo";
   img.loading = "lazy";
 
