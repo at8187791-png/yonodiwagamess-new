@@ -233,7 +233,7 @@ p{font-size:17px;margin:0 0 16px}
 <header>
  <a class="brand" href="/">
   <img class="header-logo"
-   src="/a_clean_vector_style_app_game_logo_on_a_dark_green.png"
+   src="/yonodiwagames-logo.webp"
    alt="YonoDiwa Games">
  </a>
 
@@ -256,7 +256,7 @@ p{font-size:17px;margin:0 0 16px}
  <div class="footer-inner">
 
   <img class="footer-logo"
-   src="/a_clean_vector_style_app_game_logo_on_a_dark_green.png"
+   src="/yonodiwagames-logo.webp"
    alt="YonoDiwa Games">
 
   <p class="footer-intro">
@@ -338,7 +338,7 @@ function safeUrl(value){
  if(!String(value ?? '').trim())return '#';
  try{
   const u=new URL(value,location.origin);
-  return ['http:','https:'].includes(u.protocol)?u.href:'#';
+  return ['http:','https:'].includes(u.protocol)?u.href:'#'
  }catch(e){return '#'}
 }
 
@@ -430,7 +430,7 @@ function updateGameSEO(game){
     "url": "https://yonodiwagamess.com/",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://yonodiwagamess.com/a_clean_vector_style_app_game_logo_on_a_dark_green.png"
+      "url": "https://yonodiwagamess.com/yonodiwagames-logo.webp"
     }
   }
 };
