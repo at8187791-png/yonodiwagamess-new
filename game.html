@@ -26,7 +26,6 @@
 
 <meta property="og:site_name" content="YonoDiwa Games">
 <meta property="og:type" content="website">
-
 <meta property="og:title" content="Game Information | YonoDiwa Games">
 <meta property="og:description" content="Explore gaming application information and guides.">
 
@@ -342,6 +341,37 @@ function safeUrl(value){
  }catch(e){return '#'}
 }
 
+/* Resize Blogger-hosted images for the space where they are displayed. */
+function optimizeImageUrl(value,width=300,height=300){
+ const original=safeUrl(value);
+ if(original==='#')return '#';
+
+ try{
+  const url=new URL(original);
+  const host=url.hostname.toLowerCase();
+
+  // Only change Blogger / Blogspot image URLs; leave other image hosts untouched.
+  if(host==='blogger.googleusercontent.com' ||
+     host.endsWith('.blogger.googleusercontent.com') ||
+     host.endsWith('.blogspot.com')){
+
+   url.pathname=url.pathname.replace(
+    /\/s\d+(?:-[a-z0-9-]+)?\//i,
+    '/w'+width+'-h'+height+'/'
+   );
+
+   url.pathname=url.pathname.replace(
+    /=(?:s\\d+|w\\d+-h\\d+[^/]*)$/i,
+    '=w'+width+'-h'+height
+   );
+  }
+
+  return url.href;
+ }catch(e){
+  return original;
+ }
+}
+
 /* Dynamic SEO */
 function setMeta(name,content){
  let el=document.querySelector('meta[name="'+name+'"]');
@@ -542,7 +572,7 @@ function formatArticle(text){
   if(mdImage){
    flushAll();
 
-   output+='<img src="'+esc(safeUrl(mdImage[2]))+
+   output+='<img src="'+esc(optimizeImageUrl(mdImage[2],800,600))+
     '" alt="'+esc(mdImage[1])+'" loading="lazy">';
 
    continue;
@@ -551,7 +581,7 @@ function formatArticle(text){
   if(/^https?:\/\/\S+\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(raw)){
    flushAll();
 
-   output+='<img src="'+esc(safeUrl(raw))+
+   output+='<img src="'+esc(optimizeImageUrl(raw,800,600))+
     '" alt="Game image" loading="lazy">';
 
    continue;
@@ -649,30 +679,34 @@ async function loadRelatedGames(currentSlug){
   }
 
   box.innerHTML=selected.map(game=>{
-   const logo=safeUrl(game.logo_url || game.image);
+   const logo=optimizeImageUrl(game.logo_url || game.image,150,150);
    const bonus=game.signup_bonus || 'Check in app';
    const withdrawal=game.min_withdrawal || 'Check in app';
 
    const target='/game?slug='+encodeURIComponent(game.slug);
-
-   return `
-    <article class="recommended-game">
-     ${logo!=='#'?`<img src="${esc(logo)}" alt="${esc(game.name)} logo" loading="lazy">`:''}
-     <h3>${esc(game.name)}</h3>
-     <div class="recommended-meta"><b>Signup Bonus:</b> ${esc(bonus)}</div>
-     <div class="recommended-meta"><b>Min. Withdrawal:</b> ${esc(withdrawal)}</div>
-     <a class="recommended-download" href="${esc(target)}">View Details →</a>
-    </article>
-   `;
+    return `
+      <article class="recommended-game">
+        ${logo !== '#' ? `<img src="${esc(logo)}" alt="${esc(game.name)} logo" loading="lazy">` : ''}
+        <h3>${esc(game.name)}</h3>
+        <div class="recommended-meta">
+          <b>Signup Bonus:</b> ${esc(bonus)}
+        </div>
+        <div class="recommended-meta">
+          <b>Min. Withdrawal:</b> ${esc(withdrawal)}
+        </div>
+        <a class="recommended-download" href="${esc(target)}">
+          View Details →
+        </a>
+      </article>
+    `;
   }).join('');
 
- }catch(error){
-  console.error('Recommended games error:',error);
-  box.innerHTML='<p class="related-empty">Recommended games will appear here soon.</p>';
- }
+  } catch(error) {
+    console.error('Recommended games error:', error);
+    box.innerHTML = '<p class="related-empty">Recommended games will appear here soon.</p>';
+  }
 }
-
-/* Game screenshots */
+  /* Game screenshots */
 function renderGameScreenshots(game){
  const screenshot1=safeUrl(game.screenshot1_url);
  const screenshot2=safeUrl(game.screenshot2_url);
@@ -726,7 +760,7 @@ async function loadArticle(){
   if(!game || !game.name)throw new Error('Game not found');
 
   const name=esc(game.name);
-  const logo=safeUrl(game.logo_url || game.image);
+  const logo=optimizeImageUrl(game.logo_url || game.image,300,300);
   const download=safeUrl(game.download_url);
 
   const description=game.short_description || '';
@@ -751,7 +785,7 @@ async function loadArticle(){
     ${logo!=='#'?`
      <img class="game-logo"
       src="${esc(logo)}"
-      alt="${name} Logo">
+      alt="${name} Logo" loading="eager" decoding="async" width="300" height="300">
     `:''}
 
     <div class="game-labels">
