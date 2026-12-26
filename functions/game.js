@@ -104,12 +104,9 @@ function makeArticleSchema(game, title, description, canonical, image) {
 
   return JSON.stringify(schema).replace(/</g, "\\u003c");
 }
-
 export async function onRequest(context) {
   const { request, env } = context;
 
-  // Existing page ko pehle load karo.
-  // next() sirf ek baar chalega.
   const pageResponse = await context.next();
 
   if (request.method !== "GET") {
@@ -117,9 +114,23 @@ export async function onRequest(context) {
   }
 
   const url = new URL(request.url);
-  const slug = url.searchParams.get("slug");
 
-  // Slug nahi hai to existing page ko waise hi rehne do.
+  // URL se slug read karo
+  let slug = url.searchParams.get("slug");
+
+  // Example: /game/money-rummy
+  if (!slug) {
+    const pathMatch = url.pathname.match(/^\/game\/([^/]+)\/?$/);
+
+    if (pathMatch) {
+      try {
+        slug = decodeURIComponent(pathMatch[1]);
+      } catch {
+        slug = pathMatch[1];
+      }
+    }
+  }
+
   if (!slug || !env.DB) {
     return pageResponse;
   }
@@ -149,7 +160,6 @@ export async function onRequest(context) {
     const title =
       `${gameName} Download – Features & Game Information | YonoDiwa Games`;
 
-    // Game description
     const rawDescription =
       game.description ||
       game.short_description ||
@@ -162,11 +172,10 @@ export async function onRequest(context) {
       .trim()
       .slice(0, 160);
 
-    // Unique canonical URL
+    // New clean canonical URL
     const canonical =
-      `https://yonodiwagamess.com/game?slug=${encodeURIComponent(game.slug)}`;
+      `https://yonodiwagamess.com/game/${encodeURIComponent(game.slug)}`;
 
-    // Game image
     const image = safeImageUrl(
       game.image || game.logo_url,
       url.origin
@@ -292,7 +301,6 @@ export async function onRequest(context) {
       ? html.replace(schemaPattern, schemaTag)
       : html.replace(/<\/head>/i, `${schemaTag}\n</head>`);
 
-    // Response headers
     const headers = new Headers(pageResponse.headers);
 
     headers.set("Content-Type", "text/html; charset=utf-8");
@@ -305,7 +313,6 @@ export async function onRequest(context) {
     });
 
   } catch (error) {
-    // Error hone par original page hi return hoga.
     return safeFallback;
   }
 }
