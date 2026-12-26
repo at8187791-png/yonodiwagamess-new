@@ -185,6 +185,15 @@ button{
     <label>Minimum Withdrawal</label>
     <input id="withdrawal" placeholder="Enter minimum withdrawal">
 
+    <label>APK Size</label>
+    <input id="apkSize" placeholder="Example: 25 MB">
+
+    <label>Total Downloads</label>
+    <input id="totalDownloads" type="number" min="0" placeholder="Example: 15000">
+
+    <label>App Version</label>
+    <input id="appVersion" placeholder="Example: 2.5.1">
+
     <label>Download Link</label>
     <input id="download" placeholder="Paste official download URL">
 
@@ -337,6 +346,9 @@ function resetForm(){
   $("screenshot2").value = "";
   $("bonus").value = "";
   $("withdrawal").value = "";
+  $("apkSize").value = "";
+  $("totalDownloads").value = "";
+  $("appVersion").value = "";
   $("download").value = "";
   $("shortDescription").value = "";
   $("article").value = "";
@@ -360,6 +372,9 @@ function editGame(id){
 
   $("bonus").value = game.signup_bonus || "";
   $("withdrawal").value = game.min_withdrawal || "";
+  $("apkSize").value = game.apk_size || "";
+  $("totalDownloads").value = game.total_downloads ?? "";
+  $("appVersion").value = game.app_version || "";
   $("download").value = game.download_url || "";
   $("shortDescription").value = game.short_description || "";
   $("article").value = game.full_description || "";
@@ -393,6 +408,9 @@ async function saveGame(){
 
     signup_bonus:$("bonus").value.trim(),
     min_withdrawal:$("withdrawal").value.trim(),
+    apk_size:$("apkSize").value.trim(),
+    total_downloads:$("totalDownloads").value.trim(),
+    app_version:$("appVersion").value.trim(),
     download_url:$("download").value.trim(),
     short_description:$("shortDescription").value.trim(),
     full_description:$("article").value,
