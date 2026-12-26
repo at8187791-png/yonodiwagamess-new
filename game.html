@@ -211,6 +211,43 @@ p{font-size:17px;margin:0 0 16px}
 .footer-bottom{border-top:1px solid #ffffff26;margin-top:28px;padding-top:18px;font-size:14px;text-align:center}
 .loading{text-align:center;padding:50px 10px}
 
+/* Premium game article layout */
+.article-hero{position:relative;overflow:hidden;background:linear-gradient(145deg,#ffffff 0%,#f0faf4 100%);border:1px solid #dcefe4}
+.article-hero:before{content:"";position:absolute;width:230px;height:230px;right:-105px;top:-115px;border-radius:50%;background:#d9f2e4;opacity:.55;pointer-events:none}
+.hero-inner{position:relative;z-index:1}
+.hero-kicker{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:30px;background:#e4f5eb;color:#08734f;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.hero-title{max-width:700px;margin:14px auto 10px;font-size:clamp(25px,4vw,36px);letter-spacing:-.7px}
+.hero-subtitle{max-width:650px;margin:0 auto 15px;color:#52665b;font-size:16px}
+.hero-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 5px;text-align:left}
+.hero-fact{padding:15px;border-radius:16px;background:#fff;border:1px solid #e0eee5;box-shadow:0 3px 12px #153d2a08}
+.hero-fact span{display:block;color:#6b7b72;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.hero-fact strong{display:block;margin-top:4px;color:#075d43;font-size:19px;overflow-wrap:anywhere}
+.section-kicker{display:block;margin-bottom:7px;color:#0a8058;font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.article-section-title{margin-bottom:14px}
+.overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.overview-item{padding:15px;border:1px solid #e2eee7;border-radius:15px;background:linear-gradient(150deg,#fbfefc,#f1f8f3)}
+.overview-item span{display:block;color:#718077;font-size:12px;font-weight:700;margin-bottom:5px}
+.overview-item strong{display:block;color:#174b37;font-size:15px;overflow-wrap:anywhere}
+.about-card{border-top:4px solid #07845b}
+.article-content{color:#35463d}
+.game-screenshots-grid{align-items:start}
+.game-screenshot{box-shadow:0 5px 16px #153d2a12}
+.top-games-card{background:linear-gradient(160deg,#fff,#f7fbf8)}
+.mobile-download-bar{display:none}
+@media(max-width:600px){
+ .hero-facts{gap:9px}
+ .hero-fact{padding:12px}
+ .hero-fact strong{font-size:17px}
+ .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .overview-item{padding:12px}
+ body.has-mobile-download{padding-bottom:82px}
+ .mobile-download-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:300;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce9e1;box-shadow:0 -5px 22px #102e1d20}
+ .mobile-download-copy{min-width:0;color:#52635a;font-size:11px;line-height:1.3}
+ .mobile-download-copy strong{display:block;color:#123d30;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+ .mobile-download-btn{flex-shrink:0;padding:12px 20px;border-radius:30px;background:#e51c35;color:#fff;text-decoration:none;font-weight:800;font-size:15px}
+}
+@media(max-width:380px){.overview-grid{grid-template-columns:1fr 1fr}.mobile-download-copy strong{max-width:36vw}}
+
 @media(max-width:480px){
  main{margin:15px auto}
  .card{padding:20px;border-radius:25px}
@@ -466,8 +503,7 @@ function updateGameSEO(game){
     }
   }
 };
-
-if (image !== '#') {
+  if (image !== '#') {
   schema.image = image;
 }
 
@@ -673,7 +709,7 @@ async function loadRelatedGames(currentSlug){
    (g.status===undefined || String(g.status).toLowerCase()==='published')
   );
 
-  const selected=shuffleArray(others).slice(0,5);
+  const selected=others.slice(0,4);
 
   if(!selected.length){
    box.innerHTML='<p class="related-empty">More games will appear here as they are published.</p>';
@@ -708,7 +744,8 @@ async function loadRelatedGames(currentSlug){
     box.innerHTML = '<p class="related-empty">Recommended games will appear here soon.</p>';
   }
 }
-  /* Game screenshots */
+
+/* Game screenshots */
 function renderGameScreenshots(game){
  const screenshot1=safeUrl(game.screenshot1_url);
  const screenshot2=safeUrl(game.screenshot2_url);
@@ -782,59 +819,75 @@ async function loadArticle(){
   ];
 
   page.innerHTML=`
-   <section class="card game-top">
+   <section class="card game-top article-hero">
+    <div class="hero-inner">
+     <span class="hero-kicker">✦ Game Information & Download Guide</span>
 
-    ${logo!=='#'?`
-     <img class="game-logo"
-      src="${esc(logo)}"
-      alt="${name} Logo" loading="eager" decoding="async" width="300" height="300">
-    `:''}
+     ${logo!=='#'?`
+      <img class="game-logo"
+       src="${esc(logo)}"
+       alt="${name} Logo" loading="eager" decoding="async" width="300" height="300">
+     `:''}
 
-    <div class="game-labels">
-     <span>${esc(game.family || 'YonoDiwa Games')}</span>
-     <span>App Information</span>
-    </div>
-
-    <h1>${name} Download – APK, Login & Game Information</h1>
-
-    <div class="info-row">
-     <div class="info bonus">
-      Signup Bonus
-      <strong>${esc(game.signup_bonus || 'Check in app')}</strong>
+     <div class="game-labels">
+      <span>${esc(game.family || 'YonoDiwa Games')}</span>
+      <span>${esc(game.category_slug || 'Game App').replace(/-/g,' ')}</span>
      </div>
 
-     <div class="info withdraw">
-      Min. Withdrawal
-      <strong>${esc(game.min_withdrawal || 'Check in app')}</strong>
+     <h1 class="hero-title">${name} Download – APK, Login & Game Information</h1>
+     <p class="hero-subtitle">Explore the available information, key details, screenshots and download source for ${name} in one place.</p>
+
+     <div class="hero-facts">
+      <div class="hero-fact">
+       <span>Signup Bonus</span>
+       <strong>${esc(game.signup_bonus || 'Check in app')}</strong>
+      </div>
+      <div class="hero-fact">
+       <span>Minimum Withdrawal</span>
+       <strong>${esc(game.min_withdrawal || 'Check in app')}</strong>
+      </div>
      </div>
-    </div>
 
-    ${download!=='#'?`
-     <a class="download"
-      href="${esc(download)}"
-      target="_blank"
-      rel="nofollow noopener">⬇ Download Now</a>
-    `:'<p class="related-empty">Download information is not available yet.</p>'}
+     ${download!=='#'?`
+      <a class="download"
+       href="${esc(download)}"
+       target="_blank"
+       rel="nofollow noopener">⬇ Download ${name}</a>
+     `:'<p class="related-empty">Download information is not available yet.</p>'}
 
-    <div class="affiliate-box">
+     <div class="affiliate-box">
      <strong>Affiliate Disclosure</strong>
      Some links on this page may be affiliate links. If you use them, YonoDiwa Games may receive a commission at no extra cost to you. Offers and availability can change; always check the app's official terms.
      <br>
      <a href="/index.html?page=affiliate-disclosure">Read full Affiliate Disclosure</a>
+     </div>
     </div>
-
    </section>
 
    <section class="card">
-    <h2>Description</h2>
+    <span class="section-kicker">Quick overview</span>
+    <h2 class="article-section-title">${name} App Details</h2>
     <p>${esc(description || 'Read the complete information about '+game.name+'.')}</p>
+    <div class="overview-grid">
+     <div class="overview-item"><span>Game Category</span><strong>${esc((game.category_slug || 'Not specified').replace(/-/g,' '))}</strong></div>
+     <div class="overview-item"><span>Game Family</span><strong>${esc(game.family || 'YonoDiwa Games')}</strong></div>
+     <div class="overview-item"><span>Availability</span><strong>${esc(game.status || 'Published')}</strong></div>
+    </div>
    </section>
 
-   <section class="card">
+   <section class="card about-card">
+    <span class="section-kicker">Game guide</span>
+    <h2>About ${name}</h2>
+    <div class="article-content">${formatArticle(article)}</div>
+   </section>
+
+   ${renderGameScreenshots(game)}
+
+   <section class="card top-games-card">
     <div class="related-heading">
      <div>
-      <small>YOU CAN ALSO TRY</small>
-      <h2 style="margin:3px 0 0">Recommended Games</h2>
+      <small>DISCOVER MORE</small>
+      <h2 style="margin:3px 0 0">Top Games</h2>
      </div>
      <a href="/#games">View all games →</a>
     </div>
@@ -843,13 +896,6 @@ async function loadArticle(){
      <p class="related-empty">Loading recommended games...</p>
     </div>
    </section>
-
-   <section class="card">
-    <h2>About ${name}</h2>
-    <div class="article-content">${formatArticle(article)}</div>
-   </section>
-
-   ${renderGameScreenshots(game)}
 
    <section class="card">
     <h2>How to Download & Install ${name}</h2>
@@ -912,7 +958,17 @@ async function loadArticle(){
      ✈ Join Telegram Channel
     </a>
    </section>
+
+   ${download!=='#'?`
+    <div class="mobile-download-bar" aria-label="Quick download">
+     <div class="mobile-download-copy"><strong>${name}</strong>Official link details above</div>
+     <a class="mobile-download-btn" href="${esc(download)}" target="_blank" rel="nofollow noopener">⬇ Download</a>
+    </div>
+   `:''}
   `;
+
+  if(download!=='#')document.body.classList.add('has-mobile-download');
+  else document.body.classList.remove('has-mobile-download');
 
   loadRelatedGames(game.slug);
 
