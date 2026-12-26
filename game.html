@@ -1220,12 +1220,12 @@ async function loadArticle(){
 
      <div class="info-tile downloads">
       <span class="info-label">⬇️ Downloads</span>
-      <strong>${esc(game.download_count == null ? 'Not tracked yet' : Number(game.download_count).toLocaleString('en-IN'))}</strong>
+      <strong>${esc(formatDownloads(game.total_downloads))}</strong>
      </div>
 
      <div class="info-tile">
       <span class="info-label">🔖 App Version</span>
-      <strong>${esc(game.version || 'Not provided')}</strong>
+      <strong>${esc(game.app_version || 'Not provided')}</strong>
      </div>
 
     </div>
