@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
-<title>YonoDiwa Games – Yono, Diwa & Rummy Game Information</title>
 
-<meta name="description" content="Explore YonoDiwa Games for independent information about Yono and Diwa gaming apps, game features, app guides and download details. Verify offers and app details with the official provider.">
+<title>Download New & Old Yono, Diwa, Slot, Rummy & Ludo Games | YonoDiwa Games</title>
+
+<meta name="description" content="Download all new and old Yono and Diwa games, including Slot, Rummy and Ludo games. Find APK download links, latest game updates, login details, signup bonuses and complete app information at YonoDiwa Games.">
 
 <meta name="robots" content="index,follow,max-image-preview:large">
 
@@ -18,14 +16,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YonoDiwa Games">
-<meta property="og:title" content="YonoDiwa Games – Yono, Diwa & Rummy Game Information">
-<meta property="og:description" content="Independent information about Yono and Diwa gaming apps, game features, app guides and download details.">
+<meta property="og:title" content="Download New & Old Yono, Diwa, Slot, Rummy & Ludo Games | YonoDiwa Games">
+<meta property="og:description" content="Download all new and old Yono and Diwa games, including Slot, Rummy and Ludo games. Find APK download links, latest game updates, login details, signup bonuses and complete app information at YonoDiwa Games.">
 <meta property="og:url" content="https://yonodiwagamess.com/">
 <meta property="og:image" content="https://yonodiwagamess.com/yonodiwagames-logo.webp">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="YonoDiwa Games – Yono & Diwa Game Information">
-<meta name="twitter:description" content="Explore independent information about Yono and Diwa gaming apps, features and app guides.">
+<meta name="twitter:title" content="Download Yono, Diwa, Slot, Rummy & Ludo Games">
+<meta name="twitter:description" content="Download new and old Yono, Diwa, Slot, Rummy and Ludo games. Explore APK links, updates, login details and signup bonus information.">
 <meta name="twitter:image" content="https://yonodiwagamess.com/yonodiwagames-logo.webp">
 
 <link rel="stylesheet" href="assets/style.css">
@@ -55,6 +53,23 @@
 .home-heading{margin-bottom:22px}
 .home-heading h1{font-size:2.2rem;margin:0 0 8px}
 .home-heading p{color:#65757d;margin:0}
+.top-new-section{margin:0 0 24px}
+.top-new-heading{margin:0 0 15px}
+.top-new-heading small{display:block;color:#126d68;font-weight:850;letter-spacing:2px;margin-bottom:5px}
+.top-new-heading h1{font-size:2rem;line-height:1.25;margin:0 0 8px;color:#172f38}
+.top-new-heading p{margin:0;color:#65757d;line-height:1.6}
+.top-new-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.top-new-grid .game-card{padding:11px;border-radius:18px}
+.top-new-grid .game-logo{height:105px;margin-bottom:10px}
+.top-new-grid .game-card h3{font-size:15px;margin-bottom:10px}
+.top-new-grid .game-info-row{gap:5px;margin-bottom:10px}
+.top-new-grid .info-box{padding:8px 3px}
+.top-new-grid .info-label{font-size:10px}
+.top-new-grid .info-value{font-size:15px}
+.top-new-grid .download-btn{font-size:12px;padding:10px 4px}
+.top-new-grid .game-details{font-size:13px;margin-top:9px}
+.top-new-empty{color:#65757d;background:#fff;padding:15px;border-radius:14px;border:1px solid #e5ebed}
+@media(max-width:600px){.top-new-heading h1{font-size:1.65rem}.top-new-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.top-new-grid .game-card{padding:9px}.top-new-grid .game-logo{height:95px}}
 .search-box{width:100%;padding:15px 18px;border:1px solid #e1e8e8;border-radius:15px;font-size:16px;margin:20px 0 25px;background:white}
 .latest-title{margin:10px 0 20px}
 .latest-title small{color:#126d68;font-weight:850;letter-spacing:2px}
@@ -88,9 +103,7 @@ header .brand{
 .game-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:18px;
- min-height:1000px;
- align-content:start;
+ gap:18px
 }
 
 .game-card{
@@ -357,10 +370,16 @@ header .brand{
 <main id="main-content">
 <section class="home-section wrap" id="games">
 
- <div class="home-heading">
-  <h1>Explore Yono and Diwa Games</h1>
-  <p>Find independent information, app guides and details about gaming applications.</p>
- </div>
+ <section class="top-new-section" aria-labelledby="top-new-title">
+  <div class="top-new-heading">
+   <small>JUST ADDED</small>
+   <h1 id="top-new-title">Download New &amp; Old Yono, Diwa, Slot, Rummy &amp; Ludo Games</h1>
+   <p>Find and download new and old Yono and Diwa games, including Slot, Rummy and Ludo games. Explore APK download links, game updates, login details, signup bonuses and app information. The 3 newest games are shown below automatically.</p>
+  </div>
+  <div class="top-new-grid" id="top-new-grid">
+   <div class="top-new-empty">Loading the newest games...</div>
+  </div>
+ </section>
 
  <input class="search-box" id="search" type="search"
  placeholder="Search games..." aria-label="Search games">
@@ -383,13 +402,9 @@ header .brand{
 
   <div class="footer-brand">
    <img
-  class="footer-logo"
-  src="yonodiwagames-logo.webp"
-  alt="YonoDiwa Games"
-  width="260"
-  height="75"
-  loading="lazy"
-  decoding="async">
+    class="footer-logo"
+    src="yonodiwagames-logo.webp"
+    alt="YonoDiwa Games">
   </div>
 
   <p class="footer-about">
@@ -453,7 +468,7 @@ header .brand{
 
  </div>
 </footer>
- <script>
+<script>
 const grid = document.getElementById("grid");
 const search = document.getElementById("search");
 const loading = document.getElementById("loading");
@@ -464,13 +479,33 @@ let allGames = [];
 function safeText(value) {
  return String(value ?? "");
 }
-function optimizeImageUrl(url) {
-  if (!url) return "";
 
-  return String(url)
-    .replace(/\/s\d+(?:-c)?\//, "/w300-h300/")
-    .replace(/=s\d+(?:-c)?(?=$|&)/, "=w300-h300");
+// Reduce Blogger-hosted game card images to a suitable size.
+// Original Blogger images remain unchanged; only the requested image URL is resized.
+function getOptimizedCardImageUrl(value) {
+ const raw = safeText(value).trim();
+ if (!raw) return "";
+
+ try {
+  const imageUrl = new URL(raw, window.location.href);
+  const host = imageUrl.hostname.toLowerCase();
+
+  // Only resize Blogger / Googleusercontent images.
+  if (
+   host === "blogger.googleusercontent.com" ||
+   host.endsWith(".googleusercontent.com") ||
+   host.endsWith(".blogspot.com")
+  ) {
+   imageUrl.pathname = imageUrl.pathname
+    .replace(/\/(?:s\d+(?:-c)?|w\d+-h\d+(?:-p-k-no-nu)?)\//i, "/s400/");
+  }
+
+  return imageUrl.href;
+ } catch {
+  return raw;
+ }
 }
+
 function createCard(game) {
  const card = document.createElement("article");
  card.className = "game-card";
@@ -480,9 +515,12 @@ function createCard(game) {
 
  if (game.logo_url) {
   const img = document.createElement("img");
-  img.src = optimizeImageUrl(game.logo_url);
+  img.src = getOptimizedCardImageUrl(game.logo_url);
   img.alt = safeText(game.name) + " logo";
+  img.width = 300;
+  img.height = 300;
   img.loading = "lazy";
+  img.decoding = "async";
 
   img.onerror = () => {
    logoBox.innerHTML = '<span class="logo-placeholder">Game Logo</span>';
@@ -529,7 +567,7 @@ function createCard(game) {
  const download = document.createElement("a");
  download.className = "download-btn";
  download.textContent = "⬇ Download Now";
-download.setAttribute("aria-label", "Download " + safeText(game.name));
+
  if (game.download_url) {
   download.href = game.download_url;
   download.target = "_blank";
@@ -544,7 +582,7 @@ download.setAttribute("aria-label", "Download " + safeText(game.name));
  details.className = "game-details";
  details.href = "game.html?slug=" + encodeURIComponent(game.slug);
  details.textContent = "View Details →";
-details.setAttribute("aria-label", "View details for " + safeText(game.name));
+
  card.append(logoBox, title, infoRow, download, details);
 
  card.dataset.search = [
@@ -554,6 +592,30 @@ details.setAttribute("aria-label", "View details for " + safeText(game.name));
  ].join(" ").toLowerCase();
 
  return card;
+}
+
+function getNewestGames(games) {
+ // Newest first. Prefer created_at (new game publish date), then updated_at.
+ return [...games].sort((a, b) => {
+  const dateA = Date.parse(a.created_at || a.updated_at || "") || 0;
+  const dateB = Date.parse(b.created_at || b.updated_at || "") || 0;
+  return dateB - dateA;
+ });
+}
+
+function renderTopNewGames(games) {
+ const topGrid = document.getElementById("top-new-grid");
+ if (!topGrid) return;
+
+ const newestThree = getNewestGames(games).slice(0, 3);
+ topGrid.innerHTML = "";
+
+ if (!newestThree.length) {
+  topGrid.innerHTML = '<div class="top-new-empty">New games will appear here when they are published.</div>';
+  return;
+ }
+
+ newestThree.forEach(game => topGrid.appendChild(createCard(game)));
 }
 
 function renderGames(list) {
@@ -580,6 +642,9 @@ async function loadGames() {
   const data = await response.json();
   allGames = Array.isArray(data.games) ? data.games : [];
 
+  // Keep only the three newest games in the top section.
+  // When a newer game is published, the oldest card leaves this section automatically.
+  renderTopNewGames(allGames);
   renderGames(allGames);
 
  } catch (error) {
