@@ -12,8 +12,7 @@ function isAdmin(request, env) {
   const password = env.ADMIN_PASSWORD;
   const auth = request.headers.get("Authorization") || "";
 
-  return Boolean(password) &&
-    auth === `Bearer ${password}`;
+  return Boolean(password) && auth === `Bearer ${password}`;
 }
 
 export async function onRequest(context) {
@@ -36,7 +35,10 @@ export async function onRequest(context) {
           "SELECT * FROM games WHERE slug = ? AND status = 'published'"
         ).bind(slug).first();
 
-        if (!game) return json({ error: "Game not found" }, 404);
+        if (!game) {
+          return json({ error: "Game not found" }, 404);
+        }
+
         return json({ game });
       }
 
@@ -47,12 +49,14 @@ export async function onRequest(context) {
       return json({ games: result.results || [] });
     }
 
-    // ADMIN: All actions below require password
+    // ADMIN AUTHENTICATION
     if (!isAdmin(request, env)) {
-      return json({ error: "Unauthorized. Admin password is incorrect." }, 401);
+      return json({
+        error: "Unauthorized. Admin password is incorrect."
+      }, 401);
     }
 
-    // ADMIN: View all games, including drafts
+    // ADMIN: Get all games
     if (method === "GET") {
       const result = await db.prepare(
         "SELECT * FROM games ORDER BY created_at DESC"
@@ -61,17 +65,18 @@ export async function onRequest(context) {
       return json({ games: result.results || [] });
     }
 
-    // ADMIN: Add a new game
+    // ADMIN: Add new game
     if (method === "POST") {
       const data = await request.json();
 
       if (!data.name || !data.slug) {
-        return json({ error: "Game name and slug are required." }, 400);
+        return json({
+          error: "Game name and slug are required."
+        }, 400);
       }
 
       const result = await db.prepare(`
-        INSERT INTO games
-        (
+        INSERT INTO games (
           name,
           slug,
           category_slug,
@@ -80,12 +85,15 @@ export async function onRequest(context) {
           screenshot2_url,
           signup_bonus,
           min_withdrawal,
+          apk_size,
+          total_downloads,
+          app_version,
           download_url,
           short_description,
           full_description,
           status
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).bind(
         data.name,
         data.slug,
@@ -95,6 +103,9 @@ export async function onRequest(context) {
         data.screenshot2_url || "",
         data.signup_bonus || "",
         data.min_withdrawal || "",
+        data.apk_size || "",
+        data.total_downloads || "",
+        data.app_version || "",
         data.download_url || "",
         data.short_description || "",
         data.full_description || "",
@@ -108,12 +119,14 @@ export async function onRequest(context) {
       }, 201);
     }
 
-    // ADMIN: Update a game
+    // ADMIN: Update existing game
     if (method === "PUT") {
       const data = await request.json();
 
       if (!data.id) {
-        return json({ error: "Game ID is required." }, 400);
+        return json({
+          error: "Game ID is required."
+        }, 400);
       }
 
       await db.prepare(`
@@ -126,6 +139,9 @@ export async function onRequest(context) {
           screenshot2_url = ?,
           signup_bonus = ?,
           min_withdrawal = ?,
+          apk_size = ?,
+          total_downloads = ?,
+          app_version = ?,
           download_url = ?,
           short_description = ?,
           full_description = ?,
@@ -141,6 +157,9 @@ export async function onRequest(context) {
         data.screenshot2_url || "",
         data.signup_bonus || "",
         data.min_withdrawal || "",
+        data.apk_size || "",
+        data.total_downloads || "",
+        data.app_version || "",
         data.download_url || "",
         data.short_description || "",
         data.full_description || "",
@@ -154,24 +173,33 @@ export async function onRequest(context) {
       });
     }
 
-    // ADMIN: Delete a game
+    // ADMIN: Delete game
     if (method === "DELETE") {
       const id = url.searchParams.get("id");
 
       if (!id) {
-        return json({ error: "Game ID is required." }, 400);
+        return json({
+          error: "Game ID is required."
+        }, 400);
       }
 
       await db.prepare(
         "DELETE FROM games WHERE id = ?"
       ).bind(id).run();
 
-      return json({ success: true, message: "Game deleted successfully." });
+      return json({
+        success: true,
+        message: "Game deleted successfully."
+      });
     }
 
-    return json({ error: "Method not allowed." }, 405);
+    return json({
+      error: "Method not allowed."
+    }, 405);
 
   } catch (error) {
-    return json({ error: error.message || "Server error." }, 500);
+    return json({
+      error: error.message || "Server error."
+    }, 500);
   }
 }
