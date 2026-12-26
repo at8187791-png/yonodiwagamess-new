@@ -689,7 +689,7 @@ function createCard(game) {
 
  const details = document.createElement("a");
  details.className = "game-details";
- details.href = game.url || ("/game/" + slugify(game.name));
+ details.href = "/game.html?slug=" + encodeURIComponent(game.slug || slugify(game.name));
  details.textContent = "View Details →";
 
  card.append(logoBox, title, infoRow, download, details);
