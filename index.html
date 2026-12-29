@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Download new and old Yono and Diwa games, Slot, Rummy and Ludo apps. Explore game details, APK download links, latest updates, signup bonuses and app information at YonoDiwa Games.">
 <meta name="twitter:image" content="https://yonodiwagamess.com/yonodiwagames-logo.webp">
 
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="/assets/style.css">
 
 <script type="application/ld+json">
 {
@@ -439,18 +439,18 @@ header .brand{
 
 <header>
  <div class="wrap nav">
-  <a class="brand" href="index.html">
+  <a class="brand" href="/">
    <img
     class="header-logo"
-    src="yonodiwagames-logo.webp"
+    src="/yonodiwagames-logo.webp"
     alt="YonoDiwa Games">
   </a>
 
   <nav class="links">
-   <a href="index.html">Home</a>
+   <a href="/">Home</a>
    <a href="#games">Games</a>
-   <a href="about.html">About</a>
-   <a href="contact.html">Contact</a>
+   <a href="/about.html">About</a>
+   <a href="/contact.html">Contact</a>
   </nav>
  </div>
 </header>
@@ -489,7 +489,7 @@ header .brand{
   <div class="footer-brand">
    <img
     class="footer-logo"
-    src="yonodiwagames-logo.webp"
+    src="/yonodiwagames-logo.webp"
     alt="YonoDiwa Games">
   </div>
 
@@ -500,43 +500,26 @@ header .brand{
   </p>
 
   <div class="footer-columns">
-
-   <div class="footer-column">
-    <h3>EXPLORE</h3>
-    <a href="#games">All Games</a>
-    <a href="#categories">All Categories</a>
-    <a href="#games">Game Lists</a>
-    <a href="index.html?page=blog">Blog</a>
-    <a href="index.html?page=faq">FAQ</a>
-    <a href="#search">Search</a>
-   </div>
-
-   <div class="footer-column">
-    <h3>INFORMATION</h3>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="index.html?page=terms">Terms and Conditions</a>
-    <a href="index.html?page=disclaimer">Disclaimer</a>
-    <a href="index.html?page=affiliate-disclosure">Affiliate Disclosure</a>
-    <a href="index.html?page=responsible-gaming">Responsible Gaming</a>
+        <a href="/index.html?page=disclaimer">Disclaimer</a>
+    <a href="/index.html?page=affiliate-disclosure">Affiliate Disclosure</a>
+    <a href="/index.html?page=responsible-gaming">Responsible Gaming</a>
    </div>
 
    <div class="footer-column" style="grid-column:1/-1" id="categories">
     <h3>CATEGORIES</h3>
     <div class="footer-categories">
-     <a href="category.html?cat=200-free-spin">200 Free Spin Cash Game</a>
-     <a href="category.html?cat=500-free-spin">500 Free Spin Cash Game</a>
-     <a href="category.html?cat=1000-free-spin">1000 Free Spin Cash Game</a>
-     <a href="category.html?cat=yono">Yono Game</a>
-     <a href="category.html?cat=diwa">Diwa Game</a>
-     <a href="category.html?cat=teen-patti">Teen Patti</a>
+     <a href="/category.html?cat=200-free-spin">200 Free Spin Cash Game</a>
+     <a href="/category.html?cat=500-free-spin">500 Free Spin Cash Game</a>
+     <a href="/category.html?cat=1000-free-spin">1000 Free Spin Cash Game</a>
+     <a href="/category.html?cat=yono">Yono Game</a>
+     <a href="/category.html?cat=diwa">Diwa Game</a>
+     <a href="/category.html?cat=teen-patti">Teen Patti</a>
     </div>
    </div>
 
    <div class="footer-column" style="grid-column:1/-1" id="trending">
     <h3>TRENDING GAME LISTS</h3>
-    <a href="#games">Latest Game Apps</a>
+    <a href="/#games">Latest Game Apps</a>
    </div>
 
   </div>
@@ -554,6 +537,7 @@ header .brand{
 
  </div>
 </footer>
+
 <script>
 const grid = document.getElementById("grid");
 const search = document.getElementById("search");
@@ -672,8 +656,6 @@ function createCard(game) {
   download.rel = "noopener noreferrer";
 
   download.addEventListener("click", () => {
-   // The Worker endpoint must be added to persist a global download count.
-   // Download continues normally even if analytics are unavailable.
    fetch("/api/downloads/" + encodeURIComponent(game.id), {
     method: "POST",
     keepalive: true,
@@ -928,7 +910,7 @@ function showInfoPage(pageKey) {
   <section class="info-page">
    <h1>${page.title}</h1>
    ${page.body}
-   <a class="back-home" href="index.html">← Back to Home</a>
+   <a class="back-home" href="/">← Back to Home</a>
   </section>`;
 
  return true;
@@ -944,7 +926,7 @@ async function showBlogPage() {
    <h1>Blog – Latest Game Guides</h1>
    <p>Read the latest game information and guides published on YonoDiwa Games.</p>
    <div id="blog-articles">Loading articles...</div>
-   <a class="back-home" href="index.html">← Back to Home</a>
+   <a class="back-home" href="/">← Back to Home</a>
   </section>`;
 
  try {
@@ -977,7 +959,7 @@ async function showBlogPage() {
    );
 
    const link = document.createElement("a");
-   link.href = "game.html?slug=" + encodeURIComponent(game.slug);
+   link.href = "/game.html?slug=" + encodeURIComponent(game.slug);
    link.textContent = "Read Article →";
 
    article.append(heading, description, link);
