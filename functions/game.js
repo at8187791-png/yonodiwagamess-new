@@ -1,175 +1,153 @@
 function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+return String(value ?? "").replace(/[&<>"']/g, char => ({
+"&": "&",
+"<": "<",
+">": ">",
+'"': """,
+"'": "'"
+})[char]);
 }
 
 function getCategoryInfo(game) {
-  const raw = String(
-    game.category_slug || game.family || game.category || ""
-  ).toLowerCase();
+const raw = String(
+game.category_slug || game.family || game.category || ""
+).toLowerCase();
 
-  if (raw.includes("diwa")) {
-    return {
-      label: "Diwa Games",
-      url: "https://yonodiwagamess.com/?category=diwa#games"
-    };
-  }
+if (raw.includes("diwa")) {
+return {
+label: "Diwa Games",
+url: "https://yonodiwagamess.com/?category=diwa#games"
+};
+}
 
-  if (raw.includes("yono")) {
-    return {
-      label: "Yono Games",
-      url: "https://yonodiwagamess.com/?category=yono#games"
-    };
-  }
+if (raw.includes("yono")) {
+return {
+label: "Yono Games",
+url: "https://yonodiwagamess.com/?category=yono#games"
+};
+}
 
-  return {
-    label: "Games",
-    url: "https://yonodiwagamess.com/#games"
-  };
+return {
+label: "Games",
+url: "https://yonodiwagamess.com/#games"
+};
 }
 
 function makeBreadcrumbSchema(game, canonical) {
-  const category = getCategoryInfo(game);
+const category = getCategoryInfo(game);
 
-  return JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://yonodiwagamess.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": category.label,
-        "item": category.url
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": String(game.name || "Game"),
-        "item": canonical
-      }
-    ]
-  });
+return JSON.stringify({
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "Home",
+"item": "https://yonodiwagamess.com/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": category.label,
+"item": category.url
+},
+{
+"@type": "ListItem",
+"position": 3,
+"name": String(game.name || "Game"),
+"item": canonical
+}
+]
+});
 }
 
 export async function onRequest(context) {
-  const { request, env } = context;
-  
-const url = new URL(request.url);
+const { request, env } = context;
+const response = await context.next();
 
-// Old URL ko clean URL par 301 redirect karo
-if (
-  request.method === "GET" &&
-  url.pathname === "/game" &&
-  url.searchParams.has("slug")
-) {
-  const slug = url.searchParams.get("slug");
-
-  if (slug) {
-    return Response.redirect(
-      `https://yonodiwagamess.com/game/${encodeURIComponent(slug)}`,
-      301
-    );
-  }
+if (request.method !== "GET" || !env.DB) {
+return response;
 }
 
-const response = await context.next();
-  if (request.method !== "GET" || !env.DB) {
-    return response;
-  }
+const url = new URL(request.url);
 
+let slug = url.searchParams.get("slug");
 
+const match = url.pathname.match(/^/game/([^/]+)/?$/);
 
+if (!slug && match) {
+slug = decodeURIComponent(match[1]);
+}
 
+if (!slug) return response;
 
-  let slug = url.searchParams.get("slug");
+try {
+const game = await env.DB.prepare(
+"SELECT * FROM games WHERE slug = ? AND status = 'published'"
+).bind(slug).first();
 
-  const match = url.pathname.match(/^\/game\/([^/]+)\/?$/);
+if (!game) return response;  
 
-  if (!slug && match) {
-    slug = decodeURIComponent(match[1]);
-  }
+const contentType = response.headers.get("Content-Type") || "";  
 
-  if (!slug) return response;
+if (!contentType.includes("text/html")) {  
+  return response;  
+}  
 
-  try {
-    const game = await env.DB.prepare(
-      "SELECT * FROM games WHERE slug = ? AND status = 'published'"
-    ).bind(slug).first();
+let html = await response.text();  
 
-    if (!game) return response;
+const name = String(game.name || "Game");  
+const canonical =  
+  `https://yonodiwagamess.com/game/${encodeURIComponent(game.slug)}`;  
 
-    const contentType = response.headers.get("Content-Type") || "";
+const category = getCategoryInfo(game);  
 
-    if (!contentType.includes("text/html")) {
-      return response;
-    }
+const breadcrumb = `
 
-    let html = await response.text();
+<nav class="breadcrumb-nav" id="breadcrumbs" aria-label="Breadcrumb">  
+<ol>  
+<li><a href="/">Home</a></li>  
+<li><a href="${category.url}">${escapeHtml(category.label)}</a></li>  
+<li><span aria-current="page">${escapeHtml(name)}</span></li>  
+</ol>  
+</nav>`;  if (html.includes('id="breadcrumbs"')) {  
+  html = html.replace(  
+    /<nav\b[^>]*id=(['"])breadcrumbs\1[^>]*>[\s\S]*?<\/nav>/i,  
+    breadcrumb  
+  );  
+} else {  
+  html = html.replace(  
+    /<main\b[^>]*>/i,  
+    match => match + breadcrumb  
+  );  
+}  
 
-    const name = String(game.name || "Game");
-    const canonical =
-      `https://yonodiwagamess.com/game/${encodeURIComponent(game.slug)}`;
+const schema = makeBreadcrumbSchema(game, canonical);  
 
-    const category = getCategoryInfo(game);
+const schemaTag = `
 
-    const breadcrumb = `
-<nav class="breadcrumb-nav" id="breadcrumbs" aria-label="Breadcrumb">
-<ol>
-<li><a href="/">Home</a></li>
-<li><a href="${category.url}">${escapeHtml(category.label)}</a></li>
-<li><span aria-current="page">${escapeHtml(name)}</span></li>
-</ol>
-</nav>`;
+<script type="application/ld+json" id="breadcrumb-schema">  
+${schema}  
+</script>`;  html = html.replace(  
+  /<\/head>/i,  
+  `${schemaTag}\n</head>`  
+);  
 
-    if (html.includes('id="breadcrumbs"')) {
-      html = html.replace(
-        /<nav\b[^>]*id=(['"])breadcrumbs\1[^>]*>[\s\S]*?<\/nav>/i,
-        breadcrumb
-      );
-    } else {
-      html = html.replace(
-        /<main\b[^>]*>/i,
-        match => match + breadcrumb
-      );
-    }
+html = html.replace(  
+  /<link\b(?=[^>]*rel=["']canonical["'])[^>]*>/i,  
+  `<link rel="canonical" href="${canonical}">`  
+);  
 
-    const schema = makeBreadcrumbSchema(game, canonical);
+const headers = new Headers(response.headers);  
+headers.set("Content-Type", "text/html; charset=utf-8");  
 
-    const schemaTag = `
-<script type="application/ld+json" id="breadcrumb-schema">
-${schema}
-</script>`;
+return new Response(html, {  
+  status: response.status,  
+  headers  
+});
 
-    html = html.replace(
-      /<\/head>/i,
-      `${schemaTag}\n</head>`
-    );
-
-    html = html.replace(
-      /<link\b(?=[^>]*rel=["']canonical["'])[^>]*>/i,
-      `<link rel="canonical" href="${canonical}">`
-    );
-
-    const headers = new Headers(response.headers);
-    headers.set("Content-Type", "text/html; charset=utf-8");
-
-    return new Response(html, {
-      status: response.status,
-      headers
-    });
-
-  } catch (error) {
-    return response;
-  }
+} catch (error) {
+return response;
+}
 }
