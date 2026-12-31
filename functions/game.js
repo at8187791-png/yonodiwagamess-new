@@ -64,13 +64,31 @@ function makeBreadcrumbSchema(game, canonical) {
 
 export async function onRequest(context) {
   const { request, env } = context;
-  const response = await context.next();
+  
+const url = new URL(request.url);
 
+// Old URL ko clean URL par 301 redirect karo
+if (
+  request.method === "GET" &&
+  url.pathname === "/game" &&
+  url.searchParams.has("slug")
+) {
+  const slug = url.searchParams.get("slug");
+
+  if (slug) {
+    return Response.redirect(
+      `https://yonodiwagamess.com/game/${encodeURIComponent(slug)}`,
+      301
+    );
+  }
+}
+
+const response = await context.next();
   if (request.method !== "GET" || !env.DB) {
     return response;
   }
 
-  const url = new URL(request.url);
+
 
 
 
