@@ -64,27 +64,15 @@ function makeBreadcrumbSchema(game, canonical) {
 
 export async function onRequest(context) {
   const { request, env } = context;
-  const url = new URL(request.url);
-
-  // Redirect old query URLs BEFORE loading the page
-  if (request.method === "GET" && url.pathname === "/game") {
-    const oldSlug = url.searchParams.get("slug");
-
-    if (oldSlug) {
-      const target = new URL(
-        "/game/" + encodeURIComponent(oldSlug),
-        url.origin
-      );
-
-      return Response.redirect(target.toString(), 301);
-    }
-  }
-
   const response = await context.next();
 
   if (request.method !== "GET" || !env.DB) {
     return response;
   }
+
+  const url = new URL(request.url);
+
+
 
   let slug = url.searchParams.get("slug");
 
@@ -112,7 +100,6 @@ export async function onRequest(context) {
     let html = await response.text();
 
     const name = String(game.name || "Game");
-
     const canonical =
       `https://yonodiwagamess.com/game/${encodeURIComponent(game.slug)}`;
 
