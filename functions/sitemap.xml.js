@@ -1,11 +1,13 @@
 export async function onRequest(context) {
   const { env } = context;
-
   const domain = "https://yonodiwagamess.com";
 
   try {
     const result = await env.DB.prepare(
-      "SELECT slug, updated_at, created_at FROM games WHERE status = 'published' ORDER BY created_at DESC"
+      `SELECT slug, updated_at, created_at
+       FROM games
+       WHERE status = 'published'
+       ORDER BY created_at DESC`
     ).all();
 
     const games = result.results || [];
@@ -24,12 +26,16 @@ export async function onRequest(context) {
   </url>`);
 
     for (const game of games) {
+      if (!game.slug) continue;
+
       const slug = encodeURIComponent(game.slug);
 
       urls.push(`
   <url>
-    <loc>${domain}/game?slug=${slug}</loc>
-    <lastmod>${new Date(game.updated_at || game.created_at || Date.now()).toISOString()}</lastmod>
+    <loc>${domain}/game/${slug}</loc>
+    <lastmod>${new Date(
+      game.updated_at || game.created_at || Date.now()
+    ).toISOString()}</lastmod>
   </url>`);
     }
 
@@ -46,6 +52,8 @@ ${urls.join("")}
     });
 
   } catch (error) {
+    console.error("Sitemap error:", error);
+
     return new Response("Sitemap generation failed", {
       status: 500
     });
