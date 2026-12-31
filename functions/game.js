@@ -72,20 +72,7 @@ export async function onRequest(context) {
 
   const url = new URL(request.url);
 
-  // Redirect old game URLs to clean SEO URLs
-if (request.method === "GET" && url.pathname === "/game") {
-const oldSlug = url.searchParams.get("slug");
 
-if (oldSlug) {
-const cleanUrl = new URL(
-"/game/" + encodeURIComponent(oldSlug),
-url.origin
-);
-
-return Response.redirect(cleanUrl.toString(), 301);
-
-}
-}
 
   let slug = url.searchParams.get("slug");
 
