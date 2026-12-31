@@ -64,30 +64,21 @@ function makeBreadcrumbSchema(game, canonical) {
 
 export async function onRequest(context) {
   const { request, env } = context;
-  const url = new URL(request.url);
-
-  // Redirect old query URL to clean URL
-  const oldSlug = url.searchParams.get("slug");
-
-  if (
-    request.method === "GET" &&
-    url.pathname === "/game" &&
-    oldSlug
-  ) {
-    return Response.redirect(
-      `https://yonodiwagamess.com/game/${encodeURIComponent(oldSlug)}`,
-      301
-    );
-  }
-
   const response = await context.next();
 
   if (request.method !== "GET" || !env.DB) {
     return response;
   }
 
+  const url = new URL(request.url);
+
+  let slug = url.searchParams.get("slug");
+
   const match = url.pathname.match(/^\/game\/([^/]+)\/?$/);
-  const slug = match ? decodeURIComponent(match[1]) : "";
+
+  if (!slug && match) {
+    slug = decodeURIComponent(match[1]);
+  }
 
   if (!slug) return response;
 
@@ -135,9 +126,14 @@ export async function onRequest(context) {
 
     const schema = makeBreadcrumbSchema(game, canonical);
 
+    const schemaTag = `
+<script type="application/ld+json" id="breadcrumb-schema">
+${schema}
+</script>`;
+
     html = html.replace(
       /<\/head>/i,
-      `<script type="application/ld+json" id="breadcrumb-schema">${schema}</script>\n</head>`
+      `${schemaTag}\n</head>`
     );
 
     html = html.replace(
@@ -154,7 +150,6 @@ export async function onRequest(context) {
     });
 
   } catch (error) {
-    console.error("Game page error:", error);
     return response;
   }
 }
