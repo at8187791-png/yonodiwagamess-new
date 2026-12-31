@@ -1,9 +1,12 @@
 export async function onRequest(context) {
   const { request, params, env } = context;
+
   const slug = params.slug;
 
   if (!slug || !env.ASSETS) {
-    return new Response("Game not found", { status: 404 });
+    return new Response("Game not found", {
+      status: 404
+    });
   }
 
   const url = new URL(request.url);
