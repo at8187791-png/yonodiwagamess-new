@@ -745,7 +745,7 @@ function renderTopNewGames(games) {
    });
 
   } else {
-   button.href = game.url || ("/game/" + slugify(game.name));
+   button.href = "/game/" + encodeURIComponent(game.slug || slugify(game.name));
    button.textContent = "DETAILS";
   }
 
