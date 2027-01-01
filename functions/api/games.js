@@ -8,6 +8,14 @@ function json(data, status = 200) {
   });
 }
 
+function makeSlug(name) {
+  return String(name || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "game";
+}
+
 function isAdmin(request, env) {
   const password = env.ADMIN_PASSWORD;
   const auth = request.headers.get("Authorization") || "";
@@ -69,9 +77,9 @@ export async function onRequest(context) {
     if (method === "POST") {
       const data = await request.json();
 
-      if (!data.name || !data.slug) {
+      if (!data.name) {
         return json({
-          error: "Game name and slug are required."
+          error: "Game name is required."
         }, 400);
       }
 
@@ -96,7 +104,7 @@ export async function onRequest(context) {
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).bind(
         data.name,
-        data.slug,
+        makeSlug(data.name),
         data.category_slug || "",
         data.logo_url || "",
         data.screenshot1_url || "",
@@ -122,6 +130,14 @@ export async function onRequest(context) {
     // ADMIN: Update existing game
     if (method === "PUT") {
       const data = await request.json();
+
+      if (!data.name) {
+  return json({
+    error: "Game name is required."
+  }, 400);
+}
+
+const slug = makeSlug(data.name);
 
       if (!data.id) {
         return json({
@@ -150,7 +166,7 @@ export async function onRequest(context) {
         WHERE id = ?
       `).bind(
         data.name,
-        data.slug,
+        slug,
         data.category_slug || "",
         data.logo_url || "",
         data.screenshot1_url || "",
