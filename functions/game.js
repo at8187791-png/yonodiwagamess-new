@@ -64,20 +64,6 @@ function makeBreadcrumbSchema(game, canonical) {
 
 export async function onRequest(context) {
   const { request, env } = context;
-  const redirectUrl = new URL(request.url);
-
-if (request.method === "GET" && redirectUrl.pathname === "/game") {
-  const oldSlug = redirectUrl.searchParams.get("slug");
-
-  if (oldSlug) {
-    const newUrl = new URL(
-      "/game/" + encodeURIComponent(oldSlug),
-      redirectUrl.origin
-    );
-
-    return Response.redirect(newUrl.toString(), 301);
-  }
-}
   const response = await context.next();
 
   if (request.method !== "GET" || !env.DB) {
