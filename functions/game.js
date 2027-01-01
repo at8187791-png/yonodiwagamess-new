@@ -89,11 +89,11 @@ export async function onRequest(context) {
     return response;
   }
 
-  const url = new URL(request.url);
+  const currentUrl = new URL(request.url);
 
-  let slug = url.searchParams.get("slug");
+  let slug = currentUrl.searchParams.get("slug");
 
-  const match = url.pathname.match(/^\/game\/([^/]+)\/?$/);
+  const match = currentUrl.pathname.match(/^\/game\/([^/]+)\/?$/);
 
   if (!slug && match) {
     slug = decodeURIComponent(match[1]);
