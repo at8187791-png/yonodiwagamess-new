@@ -63,6 +63,25 @@ function makeBreadcrumbSchema(game, canonical) {
 }
 
 export async function onRequest(context) {
+    const url = new URL(context.request.url);
+
+  if (
+    context.request.method === "GET" &&
+    url.pathname === "/game" &&
+    url.searchParams.has("slug")
+  ) {
+    const slug = url.searchParams.get("slug");
+
+    if (slug) {
+      const cleanUrl = new URL(
+        "/game/" + encodeURIComponent(slug),
+        url.origin
+      );
+
+      return Response.redirect(cleanUrl.toString(), 302);
+    }
+  }
+  
   const { request, env } = context;
   const response = await context.next();
 
