@@ -671,7 +671,7 @@ function createCard(game) {
 
  const details = document.createElement("a");
  details.className = "game-details";
- details.href = "/game/" + encodeURIComponent(game.slug || slugify(game.name));
+ details.href = "/game-new/" + encodeURIComponent(game.slug || slugify(game.name));
  details.textContent = "View Details →";
 
  card.append(logoBox, title, infoRow, download, details);
@@ -745,7 +745,7 @@ function renderTopNewGames(games) {
    });
 
   } else {
-   button.href = "/game/" + encodeURIComponent(game.slug || slugify(game.name));
+   details.href = "/game-new/" + encodeURIComponent(game.slug || slugify(game.name));
    button.textContent = "DETAILS";
   }
 
@@ -959,7 +959,7 @@ async function showBlogPage() {
    );
 
    const link = document.createElement("a");
-   link.href = "/game/" + encodeURIComponent(game.slug);
+   details.href = "/game-new/" + encodeURIComponent(game.slug || slugify(game.name));
    link.textContent = "Read Article →";
 
    article.append(heading, description, link);
