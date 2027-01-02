@@ -15,6 +15,7 @@
 <meta property="og:title" id="ogTitle" content="Game Details | YonoDiwa Games">
 <meta property="og:description" id="ogDescription" content="Explore game information on YonoDiwa Games.">
 <meta property="og:image" id="ogImage" content="https://yonodiwagamess.com/yonodiwagames-logo.webp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230757d9'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='27' font-weight='800' text-anchor='middle' fill='white'%3EYD%3C/text%3E%3C/svg%3E">
 
 <style>
 :root{
@@ -59,13 +60,23 @@ header{
  font-size:23px;
  font-weight:800;
  color:var(--navy);
+ white-space:nowrap;
 }
-.brand img{
+.brand-mark{
  width:54px;
  height:54px;
- object-fit:contain;
- border-radius:10px;
+ flex:0 0 54px;
+ display:grid;
+ place-items:center;
+ border-radius:16px;
+ color:#fff;
+ background:linear-gradient(135deg,#087cf5,#0757d9);
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:-1.5px;
+ box-shadow:0 7px 18px #0757d933;
 }
+.brand-name .games-word{color:var(--blue)}
 .menu-btn{
  border:0;
  background:#eaf3ff;
@@ -272,8 +283,8 @@ footer a{color:var(--blue);margin:0 7px}
  .screens img{flex-basis:190px;width:190px;height:340px}
 }
 @media(max-width:400px){
- .brand{font-size:19px}
- .brand img{width:46px;height:46px}
+ .brand{font-size:19px;gap:9px}
+ .brand-mark{width:46px;height:46px;flex-basis:46px;font-size:22px;border-radius:14px}
  .cards{grid-template-columns:1fr}
 }
 </style>
@@ -283,20 +294,19 @@ footer a{color:var(--blue);margin:0 7px}
 
 <header>
  <div class="wrap nav">
-  <a class="brand" href="/">
-   <img src="/yonodiwagames-logo.webp" alt="YonoDiwa Games">
-   <span>YonoDiwa Games</span>
+  <a class="brand" href="/" aria-label="YonoDiwa Games Home">
+   <span class="brand-mark" aria-hidden="true">YD</span>
+   <span class="brand-name">YonoDiwa <span class="games-word">Games</span></span>
   </a>
   <button class="menu-btn" aria-label="Menu" onclick="location.href='/'">☰</button>
  </div>
 </header>
-
 <main class="wrap">
 
  <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
   <a href="/">Home</a>
   <span>›</span>
-  <a href="/" id="categoryCrumb">Yono Game</a>
+  <a href="/category/yono-games" id="categoryCrumb">Yono Games</a>
   <span>›</span>
   <span id="crumbName">Game</span>
  </nav>
@@ -328,7 +338,7 @@ footer a{color:var(--blue);margin:0 7px}
 </div>
 
 <script>
-  const root = document.getElementById('article');
+const root = document.getElementById('article');
 
 function esc(value){
  return String(value ?? '').replace(/[&<>"']/g, c => ({
@@ -349,10 +359,30 @@ function getSlug(){
  return new URLSearchParams(location.search).get('slug') || '';
 }
 
-function categoryName(game){
- const c = String(game.category_slug || game.family || '').toLowerCase();
- if(c.includes('diwa')) return 'Diwa';
- return 'Yono';
+function categoryInfo(game){
+ const c = String(game.category_slug || game.family || game.category || '').toLowerCase();
+
+ if(c.includes('diwa')){
+  return {
+   name:'Diwa',
+   label:'Diwa Games',
+   url:'/category/diwa-games'
+  };
+ }
+
+ if(c.includes('yono')){
+  return {
+   name:'Yono',
+   label:'Yono Games',
+   url:'/category/yono-games'
+  };
+ }
+
+ return {
+  name:'Games',
+  label:'Games',
+  url:'/all-yono-games.html'
+ };
 }
 
 function detail(label,value){
@@ -362,7 +392,8 @@ function detail(label,value){
 function render(game,allGames){
  const name = game.name || 'Game';
  const slug = game.slug || getSlug();
- const category = categoryName(game);
+ const categoryInfoData = categoryInfo(game);
+ const category = categoryInfoData.name;
  const logo = safeURL(game.logo_url || game.image || '');
  const download = safeURL(game.download_url || '');
  const description = game.short_description || `Explore ${name} app information, APK details and latest updates on YonoDiwa Games.`;
@@ -373,16 +404,25 @@ function render(game,allGames){
  const withdrawal = game.min_withdrawal ? '₹'+game.min_withdrawal : 'Not specified';
 
  document.title = `${name} APK Download | ${category} Game | YonoDiwa Games`;
+
  document.querySelector('meta[name="description"]').content =
   `${name} ${category} game APK information, version, screenshots and download details on YonoDiwa Games.`;
+
  document.getElementById('canonicalLink').href =
   `https://yonodiwagamess.com/game/${encodeURIComponent(slug)}`;
+
  document.getElementById('ogTitle').content = document.title;
  document.getElementById('ogDescription').content = description;
- if(logo !== '#') document.getElementById('ogImage').content = logo;
+
+ if(logo !== '#'){
+  document.getElementById('ogImage').content = logo;
+ }
 
  document.getElementById('crumbName').textContent = name;
- document.getElementById('categoryCrumb').textContent = `${category} Game`;
+
+ const categoryCrumb = document.getElementById('categoryCrumb');
+ categoryCrumb.textContent = categoryInfoData.label;
+ categoryCrumb.href = categoryInfoData.url;
 
  const screenshots = [
   game.screenshot1_url,
@@ -426,11 +466,13 @@ function render(game,allGames){
    ${logo !== '#' ? `<img class="hero-logo" src="${logo}" alt="${esc(name)} logo">` : ''}
    <h1>${esc(name)} APK Download</h1>
    <p>${esc(description)}</p>
+
    <div class="chips">
     <span class="chip">${esc(category)}</span>
     <span class="chip">Android App Information</span>
     <span class="chip">18+ where applicable</span>
    </div>
+
    ${download !== '#' ? `<a class="btn btn-download" href="${download}" target="_blank" rel="nofollow noopener">↓ Download ${esc(name)} APK</a>` : ''}
   </section>
 
@@ -533,7 +575,7 @@ function render(game,allGames){
   <section class="section">
    <h2>Join Our Telegram Channel</h2>
    <p class="muted">Follow YonoDiwa Games for website updates and new game information.</p>
-   <a class="btn btn-download" href="/" >Visit YonoDiwa Games</a>
+   <a class="btn btn-download" href="/">Visit YonoDiwa Games</a>
   </section>
 
   ${relatedHTML}
@@ -572,6 +614,7 @@ async function loadGame(){
   if(!game || !game.name) throw new Error('Game not found');
 
   let allGames = [];
+
   try{
    const r = await fetch('/api/games',{cache:'no-store'});
    const d = await r.json();
@@ -579,6 +622,7 @@ async function loadGame(){
   }catch(e){}
 
   render(game,allGames);
+
  }catch(error){
   console.error(error);
   root.innerHTML = '<section class="section">Sorry, this game article could not be loaded. Please try again later.</section>';
