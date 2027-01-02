@@ -56,10 +56,18 @@ function render(g){
  const shotHTML=shots.length?shots.map((s,i)=>`<img src="${esc(s)}" alt="${esc(name)} screenshot ${i+1}" loading="lazy">`).join(''):'<div class="no-screens">Screenshots have not been added for this game yet.</div>';
  const bonus=g.signup_bonus?`₹${esc(g.signup_bonus)}`:'Not specified';
  root.innerHTML=`
- <section class="hero">
-  ${logo?`<img class="logo" src="${esc(logo)}" alt="${esc(name)} app logo">`:`<div class="logo" style="display:grid;place-items:center;font-size:34px;font-weight:900">${esc(name.slice(0,1))}</div>`}
-  <div><h1>${esc(name)} APK Download</h1><p>${esc(desc)}</p><div class="chips"><span class="chip">${esc(g.category_slug||'Game')}</span><span class="chip">Android app information</span><span class="chip">18+ where applicable</span></div><div class="actions">${download?`<a class="btn btn-download" href="${esc(download)}" target="_blank" rel="nofollow sponsored noopener">↓ &nbsp; Download APK</a>`:''}<a class="btn btn-outline" href="#screenshots">View Screenshots</a></div></div>
- </section>
+<section class="hero" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+  ${logo!=='#'?`<img class="logo" src="${esc(logo)}" alt="${esc(name)} app logo" style="width:120px;height:120px;object-fit:contain;flex-shrink:0">`:''}
+  <div style="flex:1;min-width:180px">
+    <h1>${esc(name)} APK Download</h1>
+    <p>${esc(desc)}</p>
+    <div class="chips">
+      <span class="chip">${esc(g.category_slug||'Game')}</span>
+      <span class="chip">Android App Information</span>
+      <span class="chip">18+ where applicable</span>
+    </div>
+  </div>
+</section>
  <section class="stats"><div class="stat"><b>${esc(g.app_version||'—')}</b><span>App Version</span></div><div class="stat"><b>${esc(g.apk_size||'—')}</b><span>APK Size</span></div><div class="stat"><b>${bonus}</b><span>Signup Bonus*</span></div><div class="stat"><b>${g.min_withdrawal?`₹${esc(g.min_withdrawal)}`:'—'}</b><span>Minimum Withdrawal*</span></div></section>
  <section class="section"><h2>${esc(name)} App Details</h2><div class="details">${item('Game Name',name)}${item('Category',g.category_slug)}${item('Platform','Android')}${item('App Version',g.app_version)}${item('APK Size',g.apk_size)}${item('Published Status',g.status)}</div><p class="muted" style="font-size:11px;margin:12px 0 0">*Bonus and withdrawal details are supplied for information only. Check current eligibility and terms with the app provider.</p></section>
  <section class="section" id="screenshots"><h2>A Closer Look at What's Inside</h2><p class="muted">Available app screenshots. Swipe horizontally to view more.</p><div class="screens">${shotHTML}</div></section>
