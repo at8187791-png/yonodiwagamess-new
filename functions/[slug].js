@@ -1,28 +1,22 @@
 export async function onRequest(context) {
   const { request, env, params } = context;
+
   const slug = String(params.slug || "").trim();
 
-  if (!slug || !env.DB || !env.ASSETS) {
+  if (!slug) {
     return new Response("Game not found", { status: 404 });
   }
 
-  try {
-    const game = await env.DB.prepare(
-      "SELECT slug FROM games WHERE slug = ? AND status = 'published'"
-    ).bind(slug).first();
-
-    if (!game) {
-      return new Response("Game not found", { status: 404 });
-    }
-
-    const target = new URL("/game.html", request.url);
-    target.searchParams.set("slug", game.slug);
-
-    return env.ASSETS.fetch(
-      new Request(target.toString(), request)
-    );
-
-  } catch (error) {
-    return new Response("Server error", { status: 500 });
+  // Keep existing HTML pages working
+  if (slug.includes(".")) {
+    return env.ASSETS.fetch(request);
   }
+
+  // Load game.html with the requested slug
+  const target = new URL("/game.html", request.url);
+  target.searchParams.set("slug", slug);
+
+  return env.ASSETS.fetch(
+    new Request(target.toString(), request)
+  );
 }
