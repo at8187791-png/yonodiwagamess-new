@@ -32,7 +32,7 @@ export async function onRequest(context) {
 
       urls.push(`
   <url>
-    <loc>${domain}/game/${slug}</loc>
+    <loc>${domain}/${slug}</loc>
     <lastmod>${new Date(
       game.updated_at || game.created_at || Date.now()
     ).toISOString()}</lastmod>
