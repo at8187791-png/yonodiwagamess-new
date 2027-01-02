@@ -230,7 +230,7 @@
 
     function gameURL(game) {
       const slug = String(game.slug || '').trim();
-      return slug ? '/game/' + encodeURIComponent(slug) : '#';
+    return slug ? '/' + encodeURIComponent(slug) : '#';
     }
 
     function categoryKey(game) {
