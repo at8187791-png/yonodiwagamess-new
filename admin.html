@@ -144,23 +144,22 @@ button{
     <label>Game Name *</label>
     <input id="name" placeholder="Example: MGM Game">
 
-    <label>Game Slug *</label>
-    <input id="slug" placeholder="Example: mgm-game">
+    <!-- SLUG AUTOMATICALLY GENERATED -->
+    <input type="hidden" id="slug">
 
-    <label>Category</label>
+    <label>Game Category *</label>
     <select id="category">
       <option value="yono">Yono Game</option>
       <option value="diwa">Diwa Game</option>
+      <option value="500-wheels-bonus">500 Wheels Bonus Game</option>
+      <option value="1000-wheels-bonus">1000 Wheels Bonus Game</option>
       <option value="teen-patti">Teen Patti</option>
       <option value="rummy">Rummy Game</option>
-      <option value="500-free-spin">500 Free Spin Cash Game</option>
-      <option value="1000-free-spin">1000 Free Spin Cash Game</option>
     </select>
 
     <label>Game Logo URL</label>
     <input id="logo" placeholder="Paste image URL">
 
-    <!-- NEW SCREENSHOT URL FIELDS -->
     <label>Screenshot 1 URL</label>
     <input
       id="screenshot1"
@@ -227,7 +226,6 @@ button{
 
 </section>
 </div>
-
 <script>
 let token = "";
 let games = [];
@@ -389,10 +387,16 @@ function editGame(id){
 async function saveGame(){
   const id = $("gameId").value;
   const name = $("name").value.trim();
-  const slug = $("slug").value.trim();
+
+  let slug = $("slug").value.trim();
+
+  if(!id){
+    slug = makeSlug(name);
+    $("slug").value = slug;
+  }
 
   if(!name || !slug){
-    showMessage("formMsg","Game Name and Slug are required.","error");
+    showMessage("formMsg","Please enter a game name.","error");
     return;
   }
 
