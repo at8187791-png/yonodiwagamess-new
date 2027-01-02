@@ -1,14 +1,13 @@
-export async function onRequest({ request, env, params }) {
-  const slug = String(params?.slug || "").trim();
+export async function onRequest({ request, params }) {
+  const slug = String(params.slug || "").trim();
 
-  if (!slug || !env?.ASSETS) {
+  if (!slug) {
     return new Response("Game not found", { status: 404 });
   }
 
-  const target = new URL("/game.html", request.url);
-  target.searchParams.set("slug", slug);
+  const newUrl = new URL(request.url);
+  newUrl.pathname = "/" + encodeURIComponent(slug);
+  newUrl.search = "";
 
-  return env.ASSETS.fetch(
-    new Request(target.toString(), request)
-  );
+  return Response.redirect(newUrl.toString(), 301);
 }
